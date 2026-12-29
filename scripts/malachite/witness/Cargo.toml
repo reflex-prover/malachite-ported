@@ -1,0 +1,24 @@
+[package]
+name = "malachite-reflex-witness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "lost_lock"
+path = "lost_lock.rs"
+
+[features]
+default = ["v06"]
+v06 = []
+
+[dependencies]
+malachitebft-core-driver = { package = "informalsystems-malachitebft-core-driver", path = "../../../third_party/malachite-witness/code/crates/core-driver" }
+malachitebft-core-state-machine = { package = "informalsystems-malachitebft-core-state-machine", path = "../../../third_party/malachite-witness/code/crates/core-state-machine" }
+malachitebft-core-types = { package = "informalsystems-malachitebft-core-types", path = "../../../third_party/malachite-witness/code/crates/core-types" }
+
+[workspace]
+
+[profile.dev]
+opt-level = 1
+debug = 0

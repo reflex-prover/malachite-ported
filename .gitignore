@@ -1,0 +1,7 @@
+# upstream checkouts (scripts/fetch_malachite.sh)
+third_party/malachite/
+third_party/malachite-witness/
+# cargo output of the differential test and the recovery witnesses
+scripts/malachite/target/
+scripts/malachite/witness/target/
+__pycache__/

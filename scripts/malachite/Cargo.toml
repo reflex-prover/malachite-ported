@@ -1,0 +1,40 @@
+[package]
+name = "malachite-reflex-diff"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "diff"
+path = "diff.rs"
+
+[[bin]]
+name = "recovery"
+path = "recovery.rs"
+
+[[bin]]
+name = "findings"
+path = "findings.rs"
+
+[features]
+v06 = []
+
+[dependencies]
+malachitebft-core-driver = { package = "arc-malachitebft-core-driver", path = "../../third_party/malachite/code/crates/core-driver" }
+malachitebft-core-state-machine = { package = "arc-malachitebft-core-state-machine", path = "../../third_party/malachite/code/crates/core-state-machine" }
+malachitebft-core-types = { package = "arc-malachitebft-core-types", path = "../../third_party/malachite/code/crates/core-types" }
+malachitebft-core-votekeeper = { package = "arc-malachitebft-core-votekeeper", path = "../../third_party/malachite/code/crates/core-votekeeper" }
+
+[workspace]
+
+# As upstream ships: no debug assertions. Overflows are kept as errors.
+[profile.dev]
+opt-level = 2
+debug = 0
+debug-assertions = false
+overflow-checks = true
+
+# For F3 only: upstream's debug assertions as in a debug build.
+[profile.asserts]
+inherits = "dev"
+debug-assertions = true

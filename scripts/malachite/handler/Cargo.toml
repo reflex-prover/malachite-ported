@@ -1,0 +1,23 @@
+[package]
+name = "malachite-reflex-handler"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "verdicts"
+path = "verdicts.rs"
+
+[features]
+v06 = []
+
+[dependencies]
+malachitebft-core-consensus = { package = "arc-malachitebft-core-consensus", path = "../../../third_party/malachite/code/crates/core-consensus", default-features = false, features = ["std"] }
+malachitebft-core-driver = { package = "arc-malachitebft-core-driver", path = "../../../third_party/malachite/code/crates/core-driver" }
+malachitebft-core-types = { package = "arc-malachitebft-core-types", path = "../../../third_party/malachite/code/crates/core-types" }
+
+[workspace]
+
+[profile.dev]
+opt-level = 1
+debug = 0

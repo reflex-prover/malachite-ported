@@ -1,0 +1,40 @@
+# Malachite: findings
+
+Pin: 0a7347f3 (2026-12-08). It was still the head of upstream's `main` on 2026-12-29, so the lines below are those of the pin and of the head.
+
+| Finding | In v0.6.0-rc.3 | At the pin | Public reference |
+|---|---|---|---|
+| F1: `NewRound` with a proposer who is no validator loses the lock, the valid value and the decision. `apply_input` took the round state out and left through `get_proposer()?` before putting it back. The next round starts from nothing, so the validator can prevote and precommit another value | yes, reproduced by `scripts/malachite/recovery.sh` on the unmodified release | fixed | commit [e19d266a](https://github.com/circlefin/malachite/commit/e19d266a9a50bc529e63c1a65829dfe57c7811ff), in [#1552](https://github.com/circlefin/malachite/pull/1552) |
+| F2: evidence of a double proposal can be one proposal twice. `check_equivocation` ([proposal_keeper.rs:164-179](https://github.com/circlefin/malachite/blob/0a7347f3a73202336459626563dfef1bdf9546d1/code/crates/core-driver/src/proposal_keeper.rs#L164-L179)) pairs the round's first proposal with the one that came, if the round has more than one, and does not ask whether the two differ | not tried | yes, reproduced by `recovery.sh` on the unmodified pin. The port has a fix | not reported by us |
+| F3: with debug assertions a certificate can panic the vote keeper. `ValuesWeights::sub` ([value_weights.rs:38-54](https://github.com/circlefin/malachite/blob/0a7347f3a73202336459626563dfef1bdf9546d1/code/crates/core-votekeeper/src/value_weights.rs#L38-L54)) asserts at line 43 that the value has an entry, but an entry goes when its weight reaches 0, and a validator with voting power 0 can still be behind it | not tried | yes, in builds with debug assertions only, reproduced by `recovery.sh` on the unmodified pin | not reported by us |
+
+## F1: a proposer who is no validator loses the lock
+
+The pin has upstream's fix: `apply_input` looks the proposer up before it takes the round state. Verus rejects a control that restores the code from before the fix: the contract of `apply_input` then fails, on which clause 2b rests.
+
+## F2: evidence made of one proposal twice
+
+- **What makes it happen.** The proposer sends two different proposals for one round. Later the first one is given to the driver again, with another verdict than the one stored for it. `PerRound::add` returns early only for a message that is stored with the same verdict
+  ([proposal_keeper.rs:85](https://github.com/circlefin/malachite/blob/0a7347f3a73202336459626563dfef1bdf9546d1/code/crates/core-driver/src/proposal_keeper.rs#L85)), so this one goes on to `check_equivocation`. The verdict can change from invalid to valid or the other way round.
+- **Through `core-consensus`.** Its handler for the application's verdicts, `on_proposed_value` ([proposed_value.rs:70-160](https://github.com/circlefin/malachite/blob/0a7347f3a73202336459626563dfef1bdf9546d1/code/crates/core-consensus/src/handle/proposed_value.rs#L70-L160)), can pass on a change in either direction if there is no commit certificate for the value and its round. A change from invalid to valid it stores and passes on. An invalid verdict on a value stored as valid does not change that entry
+  ([full_proposal.rs:465-505](https://github.com/circlefin/malachite/blob/0a7347f3a73202336459626563dfef1bdf9546d1/code/crates/core-consensus/src/full_proposal.rs#L465-L505)), so for the same round nothing changes. But if the invalid verdict names the value for an earlier round, the value can be stored a second time, there. The handler then takes the verdict of the first entry in the order of rounds
+  ([full_proposal.rs:288-308](https://github.com/circlefin/malachite/blob/0a7347f3a73202336459626563dfef1bdf9546d1/code/crates/core-consensus/src/full_proposal.rs#L288-L308)), which is invalid, and gives it to the driver with every proposal for the value.
+- **The witnesses.** [findings.rs](../../../scripts/malachite/findings.rs) calls the driver directly, in both directions. [verdicts.rs](../../../scripts/malachite/handler/verdicts.rs) gives the proposals and verdicts to `core-consensus` and shows the three cases above. It answers that each signature is good and each WAL write is done.
+- **What it does.** The driver offers the pair (first, first) as evidence against the proposer. The pair is kept unless it is there already or the validator has three pairs, and `take_proposal_evidence` then hands it to the host. It proves nothing. While it is kept it takes one of the three places for that validator, so a later pair that does prove a breach can be dropped.
+- **Why it is ordinary.** The proposer did send two different proposals, so nobody innocent is accused, provided that the host checks signatures. The pair of the two was offered as evidence when the second one came, before this one. It is missing beside this pair only if the host has taken it already. The driver does not read the evidence when it votes or decides.
+- **In the port.** If the proposal that came is the round's first one, the port makes no pair (`[fix F2]` in [proposal_keeper.rs](../../../src/ports/malachite/driver/proposal_keeper.rs)). Upstream's code breaks [clause 7](property-map.md): the two sides of a pair that the driver makes by itself must be different proposals (`proposed_twice` in `shows_only_given`).
+  The fix and this condition do not cover pairs that the host records itself, with `record_proposal_evidence`. The port keeps those as given, as upstream does, unless the pair is there already or the validator has three. That can be one proposal twice, so the host must check the pairs it records.
+  Verus rejects two controls that put upstream's code back, one with the port's contracts and one with contracts that allow it. It accepts a third with another fix. `diff.sh` predicts the evidence of both sides, and this is the only difference it allows.
+
+## F3: a debug assertion on votes without weight
+
+- **What makes it happen.** Validators have voted for one thing, nil for example, and certificates have them with another. Each of their votes is replaced: `sub` takes the weight from the old value, and removes its entry once nothing is left. If the vote of a validator with voting power 0 is replaced after that, `sub` finds no entry.
+  So an earlier replacement must have removed the entry: of the last vote with power for the old value, or of another vote with power 0 if none with power is left. It can be in the same certificate or in an earlier one, so the later certificate may replace a single vote. Polka and commit certificates both do it. While the entry is there, replacing a vote with power 0 does no harm.
+- **What it does.** With debug assertions the call panics at value_weights.rs:43 (`sub called on a value with no tallied weight`). Without them `sub` returns 0, which is right: the old value has no weight left, and the certificate's value gets all of its own. The witness ([findings.rs](../../../scripts/malachite/findings.rs)) checks both, with one certificate and with two in a row.
+- **Why it is ordinary.** Release builds have no debug assertions unless they are switched on. It also takes a validator with voting power 0, and that this validator and at least one other voted for the same old value and were both replaced, by one certificate or by several.
+- **In the port.** The port has no debug assertions (T7 in the [port ledger](port-audit.md)) and returns 0, as a release build does. No clause is broken: the clauses are about builds without debug assertions, and there the result is right. The port needs no fix.
+
+## Not reported by us
+
+We take neither F2 nor F3 for a high-risk security bug: we know of no attack that uses one of them to do serious harm to someone else. That is a judgment, and the tests here cannot show that there is none. Upstream asks that security vulnerabilities go to its [bug bounty program](https://github.com/circlefin/malachite/blob/main/SECURITY.md), which covers these crates, and not into public issues.
+We sent nothing there or to the project, and do not know whether someone else has.

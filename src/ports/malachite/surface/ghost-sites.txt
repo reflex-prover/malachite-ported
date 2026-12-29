@@ -1,0 +1,1 @@
+      1 src/protocol/Tendermint/ghost_log.rs:GLog::<Tm<D>>::new

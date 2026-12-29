@@ -1,0 +1,5295 @@
+{
+ "an input is given with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "proof { Self::enter(*old(self), *self, k); }"
+   ],
+   [
+    "ports/malachite/machine.rs",
+    "recvd_gains(old(self).given@@, self.given@@, seq![msg]),"
+   ]
+  ]
+ },
+ "outputs are handed out with no record": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "proof { Self::enter(*old(self), *self, k); }"
+   ],
+   [
+    "ports/malachite/machine.rs",
+    "sent_gains(old(self).gave@@, self.gave@@, outputs_of::<Ctx>(Call::Process(msg, r))),"
+   ]
+  ]
+ },
+ "outputs are recorded that nobody got": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "proof { Self::enter(*old(self), *self, k); }"
+   ],
+   [
+    "ports/malachite/machine.rs",
+    "sent_gains(old(self).gave@@, self.gave@@, outputs_of::<Ctx>(Call::Process(msg, r))),"
+   ]
+  ]
+ },
+ "a call is left out of the run": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "proof { Self::enter(*old(self), *self, k); }"
+   ]
+  ]
+ },
+ "a vote is stored and its arrival is not logged": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_vote_taken::<Ctx>(d0, dh, dk, v, kept_output); }"
+   ]
+  ]
+ },
+ "a proposal is stored and its arrival is not logged": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_proposal_taken::<Ctx>(d0, dr, dm, proposal, validity, picked); }"
+   ]
+  ]
+ },
+ "a certificate's votes are stored and their arrival is not logged": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_certificate_justifies::<Ctx>(d0.me(), dh.st(), cert.spec_votes(), commit_signers::<Ctx>(cert), VoteType::Precommit, round, cert.value_id, self.round_certificate->Some_0);"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_commit_fit::<Ctx>(d0, dh, dr, dm, cert, d); }"
+   ]
+  ]
+ },
+ "the state changes and no rule is logged": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "old(self).held() && may::<Ctx>(*old(self), (input_round, input), peer) ==> noted::<Ctx>(*old(self), *self, (input_round, input), peer, r),"
+   ]
+  ]
+ },
+ "another rule is logged than the one followed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "note::<Ctx>(self.log.borrow_mut(), d0, d1, (d.0, RoundInput::<Ctx>::PolkaNil), peer);"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "old(self).held() && may::<Ctx>(*old(self), (input_round, input), peer) ==> noted::<Ctx>(*old(self), *self, (input_round, input), peer, r),"
+   ]
+  ]
+ },
+ "a decision from a peer is logged as the driver's own": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_applied::<Ctx>(d0, msg, d0, d, true, *self, *self, r); }"
+   ]
+  ]
+ },
+ "top theorem: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "top theorem: a third of the power may be faulty": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "let x = lemma_quorums_meet(y.vals, voters::<D>(s.votes, k, c.height, r, a), voters::<D>(s.votes, k, c.height, r, b), faulty::<D>(y));"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "let x = lemma_quorum_correct(y.vals, pc, f);"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "let x = lemma_quorum_correct(y.vals, pc, faulty::<D>(y));"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "let x = lemma_quorums_meet(y.vals, pc, pv, f);"
+   ]
+  ]
+ },
+ "top theorem: two machines may share an address": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tendermint/safety.rs",
+    "assert(y.procs[i] != y.procs[j]);"
+   ]
+  ]
+ },
+ "top theorem: the machines may be at other heights": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert forall|i: int| 0 <= i < logs.len() implies gc::node_cert_from::<Tm<Sh<Ctx>>>(Tm::<Sh<Ctx>>::init_of(y, i), #[trigger] logs[i], Tm::<Sh<Ctx>>::consts(y, i)) by {"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "lemma_machine_safe::<Ctx>(y, net, i, ms[i]);"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "lemma_never_loses::<Ctx>(ms[i]);"
+   ]
+  ]
+ },
+ "top theorem: a machine's driver need not come from its calls": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(lower::<Ctx>(m.gave@@[u]) == o);"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "gx::final_log(run_of::<Ctx>(y.procs.len() as int + 1, i, m, ts, te)) == m.driver.log@@,"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "lemma_fair_less::<Sh<Ctx>>(b.me(), b.st(), m.driver.st());"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "lemma_quorum_grows::<Sh<Ctx>>(c.vals, a.st().votes, s.votes, Kind::Prevote, c.height, v.round, Some(v.value.spec_id()));"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "lemma_quorum_grows::<Sh<Ctx>>(c.vals, b.st().votes, s.votes, Kind::Prevote, c.height, w.round, Some(w.value.spec_id()));"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "m.driver.wf(), m.driver.handed() == lower_all::<Ctx>(m.gave@@), m.gave@@ == raise_all::<Ctx>(m.driver.me().height, m.driver.handed()),"
+   ]
+  ]
+ },
+ "top theorem: a machine need not begin at the beginning": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(d.handed() =~= Seq::empty());"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "m.run@.at[x].wf(), m.run@.at[x].me() == m.run@.at[0].me(),"
+   ]
+  ]
+ },
+ "top theorem: a machine's record of its outputs may say anything": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(d.handed()[u] == o);"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(lower::<Ctx>(m.gave@@[u]) == o);"
+   ]
+  ]
+ },
+ "top theorem: the calls of one machine may overlap": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "if c + 1 < ts[i].len() { assert(te[i][c] <= ts[i][c + 1]); }"
+   ]
+  ]
+ },
+ "top theorem: a message may arrive that nobody sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(sent_before::<Ctx>(ms, te, took_at::<Ctx>(m, c)[q], ts[i][c]));"
+   ]
+  ]
+ },
+ "top theorem: a message may arrive before it is sent": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(plays::<Ctx>(y, j, ms[j]));"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(ts[j].len() == ms[j].run@.calls.len());"
+   ]
+  ]
+ },
+ "top theorem: without theorem_exec_run": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "lemma_ends::<Ctx>(y, ms, logs, ps, sched);"
+   ]
+  ]
+ },
+ "top theorem: without theorem_safety": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert forall|k: int| 0 <= k < b.len() implies inv::<D>(y, #[trigger] b[k]) && agreement::<D>(b[k]) by { }"
+   ]
+  ]
+ },
+ "top theorem: without lemma_end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "e.nodes.len() == y.procs.len(),"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "forall|i: int| 0 <= i < y.procs.len() ==> #[trigger] e.nodes[i] == replay_from::<Tm<D>>(init_node::<D>(), logs[i]),"
+   ]
+  ]
+ },
+ "Driver::new: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::move_to_height: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::height: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::round: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::step: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::step_is_propose: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::step_is_prevote: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::step_is_precommit: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::step_is_commit: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::valid_value: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::votes: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::detect_vote_equivocation: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::restore_precommits: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::proposals: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::round_state: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::decided_value: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::address: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::validator_set: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::proposer_address: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::take_proposal_evidence: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::record_proposal_evidence: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::take_vote_evidence: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::get_proposer: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::commit_certificate: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::polka_certificate: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::pending_inputs: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::last_prevote: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::last_precommit: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::round_certificate: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::proposal_and_validity_for_round_and_value: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::valid_proposal_for_round_and_value: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::proposals_and_validities_for_round: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver::process: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Machine::new: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Machine::move_to_height: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Machine::process: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Machine::detect_vote_equivocation: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Machine::record_proposal_evidence: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Machine::take_vote_evidence: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Machine::take_proposal_evidence: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/machine.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver: false at early return (process without output)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver: false at early return (process error)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "Driver: false at early return (valid proposal found)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "specification: false at the end of theorem_agreement": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tendermint/safety.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "specification: false at the end of theorem_safety": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tendermint/safety.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "F1: a proposer who is no validator loses the round state": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "fed::<Ctx>(*old(self), *self, (input_round, input), r),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "old(self).held() && may::<Ctx>(*old(self), (input_round, input), peer) ==> noted::<Ctx>(*old(self), *self, (input_round, input), peer, r),"
+   ]
+  ]
+ },
+ "F1: an error puts back the lock and the valid value, and nothing else": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "fed::<Ctx>(*old(self), *self, (input_round, input), r),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "old(self).held() && may::<Ctx>(*old(self), (input_round, input), peer) ==> noted::<Ctx>(*old(self), *self, (input_round, input), peer, r),"
+   ]
+  ]
+ },
+ "F1 fixed another way: the state machine is given a copy": {
+  "errors": 0,
+  "at": []
+ },
+ "L11: a proposer with a valid value asks for another": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures match state.valid {"
+   ]
+  ]
+ },
+ "L16: the valid value is proposed without its round": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures match state.valid {"
+   ]
+  ]
+ },
+ "L20: no propose timer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "L20: the timers of the last round are kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state.rs",
+    "forall|k: TimeoutKind| !#[trigger] self.scheduled_timeouts.has(k),"
+   ]
+  ]
+ },
+ "L22: a fresh proposal is prevoted whatever the lock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { step: Step::Prevote, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Prevote, fresh::<Ctx>(state, *proposal))),"
+   ]
+  ]
+ },
+ "L22: a proposal that names a polka is prevoted without it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "prevote(ctx, state, info.address, &proposal)"
+   ]
+  ]
+ },
+ "L22: a value not locked is prevoted nil": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { step: Step::Prevote, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Prevote, fresh::<Ctx>(state, *proposal))),"
+   ]
+  ]
+ },
+ "L26: an invalid value is prevoted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "ensures r == mux_prop::<Ctx>(self.vote_keeper, self.round_state, proposal, validity),"
+   ]
+  ]
+ },
+ "L28: a polka of the proposal's own round will do": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "ensures r == mux_prop::<Ctx>(self.vote_keeper, self.round_state, proposal, validity),"
+   ]
+  ]
+ },
+ "L28: the lock gives way to an earlier polka": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { step: Step::Prevote, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Prevote, again::<Ctx>(state, *proposal))),"
+   ]
+  ]
+ },
+ "L28: the lock does not give way to a later polka": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { step: Step::Prevote, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Prevote, again::<Ctx>(state, *proposal))),"
+   ]
+  ]
+ },
+ "L34: the prevote timer starts once more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "L36: a value is precommitted and not locked": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "state.step == Step::Prevote ==> ({"
+   ]
+  ]
+ },
+ "L36: a value is precommitted and not valid": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "state.step == Step::Prevote ==> ({"
+   ]
+  ]
+ },
+ "L36: the lock is of the round before": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state.rs",
+    "ensures r == (State::<Ctx> { locked: Some(RoundValue { value, round: self.round }), ..self }),"
+   ]
+  ]
+ },
+ "L36: a value is precommitted from the propose step": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "L37: a polka of any round will do": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "L42: a late polka changes the lock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { valid: Some(RoundValue { value: proposal.value, round: state.round }), ..state }, timers_v(state.scheduled_timeouts), None),"
+   ]
+  ]
+ },
+ "L42: a late polka is not noticed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { valid: Some(RoundValue { value: proposal.value, round: state.round }), ..state }, timers_v(state.scheduled_timeouts), None),"
+   ]
+  ]
+ },
+ "L45: a polka for nil unlocks": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { step: Step::Precommit, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Precommit, NilOrVal::Nil)),"
+   ]
+  ]
+ },
+ "L47: no precommit timer": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "L49: a second decision replaces the first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures match state.decision {"
+   ]
+  ]
+ },
+ "L49: decided, and still in its step": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures match state.decision {"
+   ]
+  ]
+ },
+ "L49: the decision names the wrong round": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures match state.decision {"
+   ]
+  ]
+ },
+ "L49: a decision is not told": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures match state.decision {"
+   ]
+  ]
+ },
+ "L55: a skip goes back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "L55: a skip forgets the lock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { round, step: Step::Unstarted, ..state }, ISet::empty(), Some(Output::NewRound(round))),"
+   ]
+  ]
+ },
+ "L55: a skip keeps the step": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures gives::<Ctx>(t, State { round, step: Step::Unstarted, ..state }, ISet::empty(), Some(Output::NewRound(round))),"
+   ]
+  ]
+ },
+ "L57: the propose timer of another round counts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "L61: the prevote timer prevotes once more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "L65: the precommit timer skips a round": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "round_skip(state, info.input_round.increment().increment())"
+   ]
+  ]
+ },
+ "L65: the precommit timer does nothing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "after the decision the timers go on": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "(Step::Commit, Input::TimeoutPrecommit) if this_round => round_skip(state, info.input_round.increment()),"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures applied::<Ctx>(state, *info, input, t),"
+   ]
+  ]
+ },
+ "a quorum is two thirds, not more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/types.rs",
+    "ensures b == met(*self, weight as int, total as int),"
+   ]
+  ]
+ },
+ "the cross-product is taken in 64 bits": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/types.rs",
+    "ensures b == met(*self, weight as int, total as int),"
+   ]
+  ]
+ },
+ "the fraction is rounded down": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/types.rs",
+    "ensures b == met(*self, weight as int, total as int),"
+   ],
+   [
+    "ports/malachite/types.rs",
+    "weight > ((rhs / self.denominator as u128) as u64)"
+   ]
+  ]
+ },
+ "specification: two thirds are a quorum": {
+  "errors": 16,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "r.0 == quorum(k.vals(), casts::<Ctx>(k.kv(round), typ, NilOrVal::Val(id))), r.1 == quorum(k.vals(), casts::<Ctx>(k.kv(round), typ, NilOrVal::Nil)),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures justifies::<Ctx>(c, s, e),"
+   ],
+   [
+    "ports/malachite/driver/feed.rs",
+    "assert(two_thirds(vals, tally::<Ctx>(vals, kv1, VoteType::Prevote, id)));"
+   ],
+   [
+    "ports/malachite/driver/feed.rs",
+    "n::has_skip::<Sh<Ctx>>(c.vals, s.votes, c.height, r),"
+   ],
+   [
+    "ports/malachite/driver/feed.rs",
+    "one_correct(c.vals, p),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "backed::<Ctx>(vals, kv, r, o) == match o {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures prompt::<Ctx>(d0, m, d1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures says_of::<Ctx>(vals, kv, v, now) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "justifies::<Ctx>(c, s, e) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "passport::<Ctx>(d0, new, d1) == {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "reached::<Ctx>(vk, r, k, id) == quorum(vk.vals(), casts::<Ctx>(vk.kv(r), k, id)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "reached_any::<Ctx>(vk, r, k) == quorum(vk.vals(), voted::<Ctx>(vk.kv(r), k)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "vote_applied::<Ctx>(k, k_, v, now, over, out) == ({"
+   ]
+  ]
+ },
+ "specification: half is a quorum": {
+  "errors": 15,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "r.0 == quorum(k.vals(), casts::<Ctx>(k.kv(round), typ, NilOrVal::Val(id))), r.1 == quorum(k.vals(), casts::<Ctx>(k.kv(round), typ, NilOrVal::Nil)),"
+   ],
+   [
+    "ports/malachite/driver/feed.rs",
+    "assert(two_thirds(vals, tally::<Ctx>(vals, kv1, VoteType::Prevote, id)));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "backed::<Ctx>(vals, kv, r, o) == match o {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures prompt::<Ctx>(d0, m, d1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures says_of::<Ctx>(vals, kv, v, now) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "justifies::<Ctx>(c, s, e) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "passport::<Ctx>(d0, new, d1) == {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "reached::<Ctx>(vk, r, k, id) == quorum(vk.vals(), casts::<Ctx>(vk.kv(r), k, id)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "reached_any::<Ctx>(vk, r, k) == quorum(vk.vals(), voted::<Ctx>(vk.kv(r), k)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "vote_applied::<Ctx>(k, k_, v, now, over, out) == ({"
+   ],
+   [
+    "protocol/Tendermint/types.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "specification: one vote is enough to skip": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "assert(busy::<Ctx>(vk1, r));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "backed::<Ctx>(vals, kv, r, o) == match o {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures says_of::<Ctx>(vals, kv, v, now) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "if rv(r) > rv(rs.round) && one_correct(vk.vals(), seen::<Ctx>(vk.kv(r))) { assert(busy::<Ctx>(vk, r)); assert(w_skip::<Ctx>(l, r)); }"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "justifies::<Ctx>(c, s, e) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "skips::<Ctx>(vals, kv) == one_correct(vals, seen::<Ctx>(kv)),"
+   ]
+  ]
+ },
+ "the sum of the weights is taken in 32 bits": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/value_weights.rs",
+    "invariant 0 <= i <= e@.len(), weight == weight_sum(e@.take(i as int)), weight_sum(e@) <= u64::MAX,"
+   ]
+  ]
+ },
+ "a value's weight is replaced, not added to": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/value_weights.rs",
+    "forall|v: V| #[trigger] self.wt(v) == old(self).wt(v) + (if v == value { weight as nat } else { 0 }),"
+   ]
+  ]
+ },
+ "a superseded vote keeps its weight": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/value_weights.rs",
+    "forall|v: V| #[trigger] self.wt(v) == (if v == *value && old(self).wt(v) > 0 { (old(self).wt(v) - weight) as nat } else { old(self).wt(v) }),"
+   ]
+  ]
+ },
+ "a validator's weight in a round is written again": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/round_weights.rs",
+    "ensures self.map.wf(), forall|a: A| #[trigger] self.map.spec_get(a) =="
+   ]
+  ]
+ },
+ "a threshold for any vote asks for nil votes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/count.rs",
+    "ensures b == match threshold {"
+   ]
+  ]
+ },
+ "a validator's second vote is counted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert(per_round.sound(vals, q));"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "ensures vote_applied::<Ctx>(*old(self), *self, vote, round, replace_on_conflict, r),"
+   ]
+  ]
+ },
+ "a stranger's vote is counted": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert(vals[i] == (vote.message.validator_address, weight as nat));"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert(weighs(vals, vote.message.validator_address, weight as nat));"
+   ]
+  ]
+ },
+ "a round's votes are lost when a stranger votes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "ensures vote_applied::<Ctx>(*old(self), *self, vote, round, replace_on_conflict, r),"
+   ]
+  ]
+ },
+ "an equivocation leaves no evidence": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "ensures vote_applied::<Ctx>(*old(self), *self, vote, round, replace_on_conflict, r),"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "proof { lemma_vote_applied::<Ctx>(*old(self), *self, p0, p1, vote, round, replace_on_conflict, r); }"
+   ]
+  ]
+ },
+ "a certified vote does not take the place of the stored one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "self.received_votes@ == added::<Ctx>(old(self).received_votes@, vote, replace_on_conflict),"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "self.wf(vals, vote.message.round),"
+   ]
+  ]
+ },
+ "a vote's extension is not taken over": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "self.received_votes@ == added::<Ctx>(old(self).received_votes@, vote, replace_on_conflict),"
+   ]
+  ]
+ },
+ "an accepted vote is not stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert(self.received_votes@ =~= kv2);"
+   ]
+  ]
+ },
+ "a precommit is taken for a prevote": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert(is_vote::<Ctx>(self.received_votes@[i as int], vote_type, *address));"
+   ]
+  ]
+ },
+ "a skip wins over a decision": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "ensures r == output_of(typ, threshold, future_round),"
+   ]
+  ]
+ },
+ "precommits for nil are not a quorum of any": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "ensures r == output_of(typ, threshold, future_round),"
+   ]
+  ]
+ },
+ "a threshold is told more than once": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "proof { lemma_vote_applied::<Ctx>(*old(self), *self, p0, p1, vote, round, replace_on_conflict, r); }"
+   ]
+  ]
+ },
+ "a skip needs two thirds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert(output == says_of::<Ctx>(vals, kv2, vote, round));"
+   ]
+  ]
+ },
+ "votes of the driver's own round make it skip": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert(output == says_of::<Ctx>(vals, kv2, vote, round));"
+   ]
+  ]
+ },
+ "a polka leaves no certificate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "proof { lemma_sound::<Ctx>(p0, per_round, vals, vote, replace_on_conflict, round); }"
+   ]
+  ]
+ },
+ "a polka certificate holds every prevote": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "proof { lemma_vote_applied::<Ctx>(*old(self), *self, p0, p1, vote, round, replace_on_conflict, r); }"
+   ]
+  ]
+ },
+ "a commit certificate is found for another value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "evidence is kept without end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/evidence.rs",
+    "assert forall|a: Ctx::Address| (#[trigger] self.pairs(a)).len() <= MAX_EVIDENCE_PER_VALIDATOR by {"
+   ]
+  ]
+ },
+ "evidence is kept twice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/evidence.rs",
+    "self.pairs(conflicting.message.validator_address) == with_pair(old(self).pairs(conflicting.message.validator_address), existing, conflicting),"
+   ]
+  ]
+ },
+ "the evidence handed over is kept too": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "r == old(self).evidence, self.wf(), forall|a: Ctx::Address| #[trigger] self.evidence.pairs(a) == Seq::<DoubleVote<Ctx>>::empty(),"
+   ]
+  ]
+ },
+ "a verdict turns from valid to invalid": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/proposal_keeper.rs",
+    "ensures r == (if current == Validity::Invalid && new == Validity::Valid { new } else { current }),"
+   ]
+  ]
+ },
+ "a verdict never turns valid": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/proposal_keeper.rs",
+    "ensures r == (if current == Validity::Invalid && new == Validity::Valid { new } else { current }),"
+   ]
+  ]
+ },
+ "a second proposal is not stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/proposal_keeper.rs",
+    "r == stored_result::<Ctx>(old(self).proposals@, proposal, validity),"
+   ],
+   [
+    "ports/malachite/driver/proposal_keeper.rs",
+    "self.proposals@ == stored::<Ctx>(old(self).proposals@, proposal, validity),"
+   ]
+  ]
+ },
+ "two proposals are no equivocation": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/proposal_keeper.rs",
+    "ensures r == (if self.proposals@.len() > 1 && self.proposals@[0].0.message != proposal.message { StoreProposalResult::Equivocation { existing: self.proposals@[0].0, conflicting: proposal } } else { StoreProposalResult::<Ctx>::Stored }),"
+   ]
+  ]
+ },
+ "evidence of two proposals is dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "proposal_kept::<Ctx>(old(self).proposal_keeper, self.proposal_keeper, signed_proposal, validity),"
+   ]
+  ]
+ },
+ "a commit certificate decides on an invalid value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "r == mux_commit::<Ctx>(self.proposal_keeper, self.round_state, certificate.round, certificate.value_id),"
+   ]
+  ]
+ },
+ "a commit certificate of a later round is not followed": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "r == mux_commit::<Ctx>(self.proposal_keeper, self.round_state, certificate.round, certificate.value_id),"
+   ]
+  ]
+ },
+ "a commit certificate is not stored": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "forall|q: Round| #[trigger] self.vote_keeper.commit_certificates.spec_get(q) =="
+   ]
+  ]
+ },
+ "a certificate's last vote is left out": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "assert(vs.take(i as int) =~= vs);"
+   ],
+   [
+    "ports/malachite/driver/mux.rs",
+    "while i + 1 < votes.len()"
+   ]
+  ]
+ },
+ "a proposal does not find its commit certificate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "ensures r == mux_prop::<Ctx>(self.vote_keeper, self.round_state, proposal, validity),"
+   ]
+  ]
+ },
+ "a decision waits for the proposal's own round": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "ensures r == mux_prop::<Ctx>(self.vote_keeper, self.round_state, proposal, validity),"
+   ]
+  ]
+ },
+ "a step change does not look at the proposals": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "result@ == mux_all::<Ctx>(vk, pk, rs, round, ps.take(i as int)),"
+   ]
+  ]
+ },
+ "a step change does not look at the precommits": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "ensures outputs@ == non_value::<Ctx>(*votekeeper, round),"
+   ]
+  ]
+ },
+ "a polka for a value invalid here is one for it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "ensures r == mux_threshold::<Ctx>(self.proposal_keeper, self.round_state, new_threshold, threshold_round),"
+   ]
+  ]
+ },
+ "an input of another height is taken": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_vote_ready::<Ctx>(*self, vote); lemma_vote_sender::<Ctx>(*self, vote); }"
+   ]
+  ]
+ },
+ "the wrong height is named in an error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures applied_ok::<Ctx>(*old(self), Input::Vote(vote), *self, r),"
+   ]
+  ]
+ },
+ "a round begun forgets the lock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(dm.held());"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(taken::<Ctx>(d0, msg, dm));"
+   ]
+  ]
+ },
+ "the proposer of the round is not kept": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(dm.held());"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(taken::<Ctx>(d0, msg, dm));"
+   ]
+  ]
+ },
+ "what a new step allows is not done": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "fed::<Ctx>(*old(self), *self, (input_round, input), r),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "note::<Ctx>(self.log.borrow_mut(), d0, d1, d, peer);"
+   ]
+  ]
+ },
+ "only the first waiting input is done": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "going::<Ctx>(d0, m, *self, more, xs, outputs@, h),"
+   ]
+  ]
+ },
+ "the host is asked for a value and no timer is set": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(outputs@ =~= o0 + raise_all::<Ctx>(old(self).round_state.height, out_v::<Ctx>(round_output)));"
+   ]
+  ]
+ },
+ "a vote cast is not handed out": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "outputs@ == old(outputs)@.push(Output::Vote(vote)),"
+   ]
+  ]
+ },
+ "a vote cast is not remembered": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "self.last_precommit == (if vote.typ == VoteType::Precommit { Some(vote) } else { old(self).last_precommit }),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "self.last_prevote == (if vote.typ == VoteType::Prevote { Some(vote) } else { old(self).last_prevote }),"
+   ]
+  ]
+ },
+ "a prevote is remembered as a precommit": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "self.last_precommit == (if vote.round == old(self).round_state.round && vote.typ == VoteType::Precommit { Some(*vote) } else { old(self).last_precommit }),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "self.last_prevote == (if vote.round == old(self).round_state.round && vote.typ == VoteType::Prevote { Some(*vote) } else { old(self).last_prevote }),"
+   ]
+  ]
+ },
+ "a precommit for the valid value is held back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "outputs@ == old(outputs)@.push(Output::Vote(vote)),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "self.last_precommit == (if vote.typ == VoteType::Precommit { Some(vote) } else { old(self).last_precommit }),"
+   ]
+  ]
+ },
+ "a round is skipped without a certificate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(stamped::<Ctx>(d0, msg, dm));"
+   ]
+  ]
+ },
+ "a certificate for a round takes every vote twice": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "0 <= i <= received@.len(), received@ == kv, skip_votes@ == first_each::<Ctx>(kv.take(i as int)),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert forall|a: Ctx::Address| #[trigger] seen_addresses.has(a) == seen::<Ctx>(k1)(a) by {"
+   ]
+  ]
+ },
+ "a precommit certificate holds prevotes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "invariant 0 <= i <= received@.len(), received@ == kv, p == is_precommit::<Ctx>(), precommits@ == kv.take(i as int).filter(p),"
+   ]
+  ]
+ },
+ "the precommit timer leaves an old certificate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_applied::<Ctx>(d0, msg, d0, d, false, d1, *self, fed_output);"
+   ]
+  ]
+ },
+ "a round certificate is lost when a vote arrives": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_vote_taken::<Ctx>(d0, dh, dk, v, kept_output); }"
+   ]
+  ]
+ },
+ "a sync decision needs no certificate": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures applied_ok::<Ctx>(*old(self), Input::SyncDecision(proposal), *self, r),"
+   ]
+  ]
+ },
+ "another height begins with the old votes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "begun::<Ctx>(*self, height, validator_set, old(self).address, proposer),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_begun::<Ctx>(*self); }"
+   ]
+  ]
+ },
+ "another height begins with the old lock": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "begun::<Ctx>(*self, height, validator_set, old(self).address, proposer),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_begun::<Ctx>(*self); }"
+   ]
+  ]
+ },
+ "another height begins with the last votes": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "begun::<Ctx>(*self, height, validator_set, old(self).address, proposer),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_begun::<Ctx>(*self); }"
+   ]
+  ]
+ },
+ "a valid proposal is looked up without its verdict": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures match r {"
+   ]
+  ]
+ },
+ "the step is read as another": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures b == (self.round_state.step == Step::Prevote),"
+   ]
+  ]
+ },
+ "specification: L23 without the lock": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "lemma_cast::<D>(y, net, net_, a, s, s_, v);"
+   ]
+  ]
+ },
+ "specification: L29 without the lock": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "lemma_cast::<D>(y, net, net_, a, s, s_, v);"
+   ]
+  ]
+ },
+ "specification: a skip takes the lock along no more": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/driver/claims.rs",
+    "ensures sane::<D>(s1), decided_as::<D>(xs + out, s1), own_words::<D>(xs + out, c), keeps::<D>(s, s1),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "keeps::<D>(s, s_),"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "node_inv::<D>(y, net_, y.procs[i], s_),"
+   ]
+  ]
+ },
+ "specification: a decision without a quorum": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tendermint/safety.rs",
+    "lemma_seen::<D>(y, net, s, Kind::Precommit, p.round, Some(D::id(p.value)));"
+   ]
+  ]
+ },
+ "specification: a precommit without a polka": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "ensures valid_backed::<D>(c, s1),"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "lemma_seen::<D>(y, net, s, Kind::Prevote, s.round, Some(D::id(p.value)));"
+   ]
+  ]
+ },
+ "specification: an earlier polka that is none": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tendermint/safety.rs",
+    "lemma_cast::<D>(y, net, net_, a, s, s_, v);"
+   ]
+  ]
+ },
+ "specification: a faulty validator speaks for another": {
+  "errors": 1,
+  "at": [
+   [
+    "protocol/Tendermint/safety.rs",
+    "lemma_others::<D>(y, ds.net, ds_.net, y.procs[j], ds.nodes[j]);"
+   ]
+  ]
+ },
+ "definitions: a round certificate may hold other signatures": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert(kv.contains(kv[j]));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures of_votes::<Ctx>(e, h, enter, r, ty, kv) == ({"
+   ]
+  ]
+ },
+ "definitions: a round certificate may list a validator twice": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures of_votes::<Ctx>(e, h, enter, r, ty, kv) == ({"
+   ]
+  ]
+ },
+ "definitions: a round certificate may leave a validator out": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures of_votes::<Ctx>(e, h, enter, r, ty, kv) == ({"
+   ]
+  ]
+ },
+ "definitions: a vote may change the round certificate at any time": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "assert(vote_applied::<Ctx>(d0.vote_keeper, d1.vote_keeper, v, r, false, o) && f(o));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures stamped::<Ctx>(a, Input::Vote(v), b) == ({"
+   ]
+  ]
+ },
+ "definitions: a certificate may change the polka certificate kept": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures polka_poured::<Ctx>(vals, kv, r, vs, c0, c1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "poured::<Ctx>(vk0, vk1, r, vs) == {"
+   ]
+  ]
+ },
+ "definitions: a certificate may change the polka certificates of other rounds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "poured::<Ctx>(vk0, vk1, r, vs) == {"
+   ]
+  ]
+ },
+ "definitions: a polka may leave no certificate": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "3 * power(vk.vals(), casts::<Ctx>(vk.kv(r), VoteType::Prevote, NilOrVal::Val(x))) > 2 * total(vk.vals()) ==> vk.polka(r) is Some,"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "p.sound(vals, r) == {"
+   ]
+  ]
+ },
+ "definitions: another height may begin with polka certificates": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "d.vote_keeper.kv(r).len() == 0, !d.vote_keeper.said(r, o), d.vote_keeper.polka(r) is None, d.vote_keeper.commit_certificates.spec_get(r) is None, d.proposal_keeper.props(r).len() == 0,"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures nothing_yet::<Ctx>(vk, pk) == ({"
+   ]
+  ]
+ },
+ "definitions: the precommit timer may wait for the round to start": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures prompt::<Ctx>(d0, m, d1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures timely::<Ctx>(d0, d1) == ({"
+   ]
+  ]
+ },
+ "definitions: a second proposal for a value may wait": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures heeded::<Ctx>(d0, msg, d1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures prompt::<Ctx>(d0, m, d1) == ({"
+   ]
+  ]
+ },
+ "definitions: a validator may be listed with no evidence": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/votekeeper/evidence.rs",
+    "assert forall|a: Ctx::Address| #[trigger] who.contains(a) <==> self.pairs(a).len() > 0 by {"
+   ],
+   [
+    "ports/malachite/votekeeper/evidence.rs",
+    "assert forall|a: Ctx::Address| (#[trigger] self.map.spec_get(a)) matches Some(v) ==> v@.len() > 0 by {"
+   ],
+   [
+    "ports/malachite/votekeeper/evidence.rs",
+    "ensures match r { Some(v) => v@ == self.pairs(*address) && v@.len() > 0, None => self.pairs(*address).len() == 0 },"
+   ],
+   [
+    "ports/malachite/votekeeper/evidence.rs",
+    "if a != a0 { assert(self.map.spec_get(a) == old(self).map.spec_get(a)); } else { assert(old(self).map.spec_get(a0) matches Some(v) ==> v@.len() > 0); }"
+   ]
+  ]
+ },
+ "definitions: a certificate may show a signature that nobody gave": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures signed_vote::<Ctx>(g, k, h, r, id, a, sig) == ({"
+   ]
+  ]
+ },
+ "definitions: what a refused input brings counts as given": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "brings::<Ctx>(c, k).commits.contains(x) == (k matches Call::Process(m, _) && m == Input::<Ctx>::CommitCertificate(x) && eligible::<Ctx>(c, m)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "brings::<Ctx>(c, k).votes.contains(v) == (k matches Call::Process(m, _) && eligible::<Ctx>(c, m) && match m {"
+   ]
+  ]
+ },
+ "definitions: a stored vote need not be given": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures shows_given::<Ctx>(d, g) == ({"
+   ]
+  ]
+ },
+ "definitions: evidence may show no equivocation": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures evidence_given::<Ctx>(vk, pk, g) == ({"
+   ]
+  ]
+ },
+ "definitions: two votes for one value are evidence": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "assert forall|a: Ctx::Address, i: int| #![trigger e.pairs(a)[i]] equivocates::<Ctx>(e.pairs(a)[i], a) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures equivocates::<Ctx>(p, a) == ({"
+   ]
+  ]
+ },
+ "definitions: a polka for a stray value excuses every rule": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "assert(lacks_precommit_timer::<Ctx>(vk1, rs1) ==> p.still(rs1) && lacks_precommit_timer::<Ctx>(vk, rs));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures settled_but::<Ctx>(vk, pk, rs, l, z) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "if lacks_prevote::<Ctx>(vk, pk, rs, x) { assert(w_prevote::<Ctx>(rs, l)); }"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "if lacks_prevote::<Ctx>(vk1, pk1, rs1, x) && !(p.still(rs1) && lacks_prevote::<Ctx>(vk, pk, rs, x)) { assert(w_prevote::<Ctx>(rs1, l)); }"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "if rv(r) > rv(rs.round) && one_correct(vk.vals(), seen::<Ctx>(vk.kv(r))) { assert(busy::<Ctx>(vk, r)); assert(w_skip::<Ctx>(l, r)); }"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "if valid_first::<Ctx>(pk, r, id) && decidable::<Ctx>(vk, r, id) { assert(w_decide::<Ctx>(l)); }"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "if valid_first::<Ctx>(pk1, r, id) && decidable::<Ctx>(vk1, r, id) && !(valid_first::<Ctx>(pk, r, id) && decidable::<Ctx>(vk, r, id) && started) { assert(w_decide::<Ctx>(l)); }"
+   ]
+  ]
+ },
+ "definitions: a polka for a stray value is no excuse for the prevote timer and the lock": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk, vk1, pk, rs, v.message.typ, v.message.round, v.message.value, l),"
+   ],
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk0, vk1, pk, rs, VoteType::Prevote, r, NilOrVal::Val(id), l),"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert forall|id: ValueId<Ctx>| #[trigger] lacks_valid::<Ctx>(vk, pk, rs, id) implies w_valid::<Ctx>(l, rs.round, id) by {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures stray::<Ctx>(pk, r, id) == ({"
+   ]
+  ]
+ },
+ "definitions: every value of a round with an irregular proposal is stray": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "assert(first_for::<Ctx>(pk, rs.round, x) is Some);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert(first_for::<Ctx>(pk1, rs1.round, y) is Some);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures stray::<Ctx>(pk, r, id) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "rs.step == Step::Prevote && reached_any::<Ctx>(vk, rs.round, VoteType::Prevote) && !timers_v(rs.scheduled_timeouts).contains(Clock::Prevote)"
+   ]
+  ]
+ },
+ "definitions: a rule that applied at an earlier step may be left undone": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures p.still(rs) == ({"
+   ]
+  ]
+ },
+ "definitions: a round that starts with a decision at hand may leave it undone": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures p.in_round(rs) == ({"
+   ]
+  ]
+ },
+ "definitions: a decision in the round that the call began may be left undone if another round was started before": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures p.in_round(rs) == ({"
+   ]
+  ]
+ },
+ "settled: false at the end of what a round's start finds": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "definitions: a rule that applied in an earlier round may be left undone": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures p.still(rs) == ({"
+   ]
+  ]
+ },
+ "definitions: what a call leaves undone is not limited": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures prompt::<Ctx>(d0, m, d1) == ({"
+   ]
+  ]
+ },
+ "definitions: a call may fail where the state machine has nothing to do": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "processed::<Ctx>(d0, m, d1, r) == match refusal::<Ctx>(d0, m) {"
+   ]
+  ]
+ },
+ "definitions: a synced decision is nothing for the state machine": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "definitions: without a proposer the round state may change": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures idle::<Ctx>(d0, msg, d1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "processed::<Ctx>(d0, m, d1, r) == match refusal::<Ctx>(d0, m) {"
+   ]
+  ]
+ },
+ "definitions: the first rule after the messages may be any": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "new_rules::<Ctx>(d0, m, d1, more) == {"
+   ]
+  ]
+ },
+ "definitions: nothing is said of the first rule of a synced decision": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures led::<Ctx>(d0, msg, live, who, rules) == ({"
+   ]
+  ]
+ },
+ "L49: a valid proposal is left alone when the first for its value came as invalid, and `amounts_to` says so too": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/driver/takes.rs",
+    "assert(l.contains((r, picked->Some_0)));"
+   ],
+   [
+    "ports/malachite/driver/takes.rs",
+    "lemma_prop_arrived::<Ctx>(c, dm.vote_keeper, dr.proposal_keeper, dm.proposal_keeper, dm.round_state, s, p, ok, l);"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "definitions: a timer may be read from another": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "timers_v(rs.scheduled_timeouts).contains(Clock::Precommit) == (rs.scheduled_timeouts.bits & 4u8 != 0),"
+   ]
+  ]
+ },
+ "definitions: the theorem names no call that catches up": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "catches_up::<Ctx>(m) == forall|x: int| 0 <= x < m.run@.calls.len() && (#[trigger] m.run@.calls[x]) is Process && m.run@.at[x + 1].live() ==> ({"
+   ]
+  ]
+ },
+ "top theorem: what the machines show is left open": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert forall|i: int| 0 <= i < ms.len() implies shows_only_given::<Ctx>(#[trigger] ms[i]) && forgets_nothing::<Ctx>(ms[i]) by {"
+   ]
+  ]
+ },
+ "shown: false at the end of a proposal's step": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/shown.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "a polka is kept: false at the end": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/feed.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "contracts: false at the end of driver_process": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "contracts: false at the end of vote_evidence_reads": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "contracts: false at the end of keeper_applies": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "contracts: false at the end of polka_certificate_of": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "definitions: a keeper may have told more after a certificate": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures poured_told::<Ctx>(a, b, r, vs, now) == forall|q: Round, o: VKOutput<ValueId<Ctx>>|"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "poured_told::<Ctx>(vk0, vk1, r, vs, now) ==> vk1.said(q, o) == (vk0.said(q, o) || (q == r && pour_said::<Ctx>(vk0.vals(), vk0.kv(r), vs, now, o))),"
+   ]
+  ]
+ },
+ "definitions: what a certificate's votes say is not told": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures pour_said::<Ctx>(vals, kv, vs, now, o) == (vs.len() > 0 && ("
+   ],
+   [
+    "ports/malachite/published.rs",
+    "pour_said::<Ctx>(vk0.vals(), vk0.kv(r), vs.push(v), now, o) == ({"
+   ]
+  ]
+ },
+ "definitions: another vote of a certificate may come first": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures pour_said::<Ctx>(vals, kv, vs, now, o) == (vs.len() > 0 && ("
+   ],
+   [
+    "ports/malachite/published.rs",
+    "pour_said::<Ctx>(vk0.vals(), vk0.kv(r), vs.push(v), now, o) == ({"
+   ]
+  ]
+ },
+ "definitions: what the keeper tells after a certificate is left open": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures kept::<Ctx>(d0, m, d1) == ({"
+   ]
+  ]
+ },
+ "definitions: a vote that came may be missing": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures forgets_nothing::<Ctx>(m) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures holds_given::<Ctx>(d, ms) == ({"
+   ]
+  ]
+ },
+ "definitions: a proposal that came may be missing": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures forgets_nothing::<Ctx>(m) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures holds_given::<Ctx>(d, ms) == ({"
+   ]
+  ]
+ },
+ "definitions: a commit certificate that came may be missing": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures forgets_nothing::<Ctx>(m) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures holds_given::<Ctx>(d, ms) == ({"
+   ]
+  ]
+ },
+ "definitions: only the last inputs count as brought": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "votes_of::<Ctx>(c, ms.push(m), q) == ({"
+   ]
+  ]
+ },
+ "definitions: a vote counts as brought if a round has room for it": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "votes_of::<Ctx>(c, ms.push(m), q) == ({"
+   ]
+  ]
+ },
+ "definitions: the first commit certificate for a round is the one that counts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "commit_of::<Ctx>(c, ms.push(m), q) == (if let Input::CommitCertificate(x) = m {"
+   ]
+  ]
+ },
+ "definitions: a polka certificate may be lost in a call": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures forgets_nothing::<Ctx>(m) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures remembers_all::<Ctx>(a, k, b) == ({"
+   ]
+  ]
+ },
+ "definitions: evidence may be lost in a call": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures forgets_nothing::<Ctx>(m) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures remembers_all::<Ctx>(a, k, b) == ({"
+   ]
+  ]
+ },
+ "definitions: a keeper is sound though it told of a skip to another round": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "backed::<Ctx>(vals, kv, r, o) == match o {"
+   ]
+  ]
+ },
+ "definitions: another valid value of the same round may take the place of the first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures never_loses::<Ctx>(m) == forall|x: int, z: int| 0 <= x <= z < m.run@.at.len() ==> ({"
+   ]
+  ]
+ },
+ "definitions: one round is enough for the same valid value": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures never_loses::<Ctx>(m) == forall|x: int, z: int| 0 <= x <= z < m.run@.at.len() ==> ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures same_at::<Ctx>(a, b) == ({"
+   ]
+  ]
+ },
+ "top theorem: two valid values of one round are not compared": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert forall|x: int, z: int| 0 <= x <= z < r.at.len() implies ({"
+   ]
+  ]
+ },
+ "top theorem: a valid value's polka is not read off the log": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "lemma_backed_trace::<Sh<Ctx>>(d.me(), b, b.len() - 1);"
+   ]
+  ]
+ },
+ "top theorem: false at the end of the comparison of two valid values": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "specification: after its precommit a process takes any valid proposal of the round for the valid value": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "ensures valid_backed::<D>(c, s1),"
+   ],
+   [
+    "protocol/Tendermint/safety.rs",
+    "lemma_seen::<D>(y, net, s, Kind::Prevote, s.round, Some(D::id(p.value)));"
+   ]
+  ]
+ },
+ "top theorem: what the machines hold is left open": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "assert forall|i: int| 0 <= i < ms.len() implies shows_only_given::<Ctx>(#[trigger] ms[i]) && forgets_nothing::<Ctx>(ms[i]) by {"
+   ]
+  ]
+ },
+ "memory: false at the end of an input that is taken in": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/memory.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "memory: false at the end for a machine": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/memory.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "told: false at the end of a certificate's vote": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "assert(false);"
+   ]
+  ]
+ },
+ "contracts: false at the end of machine_applies": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "contracts: false at the end of count_replace": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "contracts: false at the end of round_votes_replace": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "contracts: false at the end of round_add": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "contracts: false at the end of lines_of_proposing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "contracts: false at the end of weights_sub": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "proof { assert(false); }"
+   ]
+  ]
+ },
+ "a function the driver does not use answers wrongly: `combined_weight` counts the prevotes alone": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures r == power(vals, casts::<Ctx>(kv, VoteType::Prevote, *id)) + power(vals, casts::<Ctx>(kv, VoteType::Precommit, *id)),"
+   ]
+  ]
+ },
+ "L55: the public `round_skip` drops the valid value, and the state machine skips by a function of its own, which is right": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { round: r, step: Step::Unstarted, ..s }, ISet::empty(), Some(RoundOutput::NewRound(r))),"
+   ]
+  ]
+ },
+ "gate: a build without debug assertions has a threshold of its own, which rounds": {
+  "errors": 4,
+  "at": [
+   [
+    "stated.py",
+    "not every build is this one:"
+   ],
+   [
+    "stated.py",
+    "types.rs: cfg"
+   ],
+   [
+    "stated.py",
+    "types.rs: debug_assertions"
+   ],
+   [
+    "stated.py",
+    "types.rs: cfg"
+   ],
+   [
+    "stated.py",
+    "types.rs: debug_assertions"
+   ]
+  ]
+ },
+ "gate: a function outside `verus!` gives the driver an input and drops what it hands out": {
+  "errors": 3,
+  "at": [
+   [
+    "stated.py",
+    "outside verus!:"
+   ],
+   [
+    "stated.py",
+    "machine.rs: impl<Ctx: Context> Machine<Ctx> {"
+   ],
+   [
+    "stated.py",
+    "machine.rs: pub fn process_quietly(&mut self, msg: Input<Ctx>) { let _ = self.driver.process(msg); }"
+   ],
+   [
+    "stated.py",
+    "machine.rs: }"
+   ]
+  ]
+ },
+ "wrong port: a round certificate made of votes puts the first vote's signature beside every address": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "forall|i: int| 0 <= i < votes@.len() ==> #[trigger] r.certificate.round_signatures@[i]"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "forall|i: int| 0 <= i < votes@.len() ==> #[trigger] r.round_signatures@[i]"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(gs[i] == round_sig::<Ctx>(votes[i]));"
+   ]
+  ]
+ },
+ "wrong port: the certificate for a skipped round leaves out a validator's second vote only when it came right after the first (`dedup_by_key`)": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(!seen::<Ctx>(k)(kv.last().message.validator_address));"
+   ]
+  ]
+ },
+ "wrong port: the polka certificate kept for a value also takes the signatures of the validators that prevoted nil": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "assert(says::<Ctx>(VoteType::Prevote, h, round, NilOrVal::Val(id)) =~= p);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert(says::<Ctx>(VoteType::Prevote, h, r, id) =~= p);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "says::<Ctx>(k, h, r, id)(v) == (v.message.typ == k && v.message.height == h && v.message.round == r && v.message.value == id),"
+   ],
+   [
+    "ports/malachite/shown.rs",
+    "assert forall|i: int| 0 <= i < ss.len() implies signed_vote::<Ctx>(g, VoteType::Prevote, h, r, NilOrVal::Val(c.value_id), (#[trigger] ss[i]).address, ss[i].signature) by {"
+   ]
+  ]
+ },
+ "wrong port: after a polka certificate from a peer is taken in, the certificate kept for that round is dropped": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "poured::<Ctx>(old(self).vote_keeper, self.vote_keeper, certificate.round, certificate.spec_votes()),"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "self.wf(), self.validator_set == old(self).validator_set, self.threshold_params == old(self).threshold_params,"
+   ]
+  ]
+ },
+ "wrong port: `EvidenceMap::is_empty` answers true when one validator equivocated": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "if r.0 { assert forall|x: Ctx::Address| (#[trigger] e.pairs(x)).len() == 0 by { assert(!who.contains(x)); } }"
+   ]
+  ]
+ },
+ "wrong port: trimming a commit certificate keeps the signature of the vote extension in place of the vote's": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "forall|i: int| 0 <= i < x.commit_signatures@.len() ==> (#[trigger] r.commit_signatures@[i]).address == x.commit_signatures@[i].address && r.commit_signatures@[i].signature == x.commit_signatures@[i].signature,"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures commit_sigs::<Ctx>(x) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures trimmed::<Ctx>(x, y) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "from_commit::<Ctx>(e, x, ty, enter) ==> ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "trimmed::<Ctx>(x, y) ==> {"
+   ],
+   [
+    "ports/malachite/shown.rs",
+    "assert forall|i: int| 0 <= i < ss.len() implies signed_vote::<Ctx>(g, (#[trigger] ss[i]).vote_type, x.height, e.certificate.round, ss[i].value_id, ss[i].address, ss[i].signature) by {"
+   ]
+  ]
+ },
+ "wrong port: another height begins with the polka certificates of the last one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_begun::<Ctx>(*self); }"
+   ]
+  ]
+ },
+ "wrong port: `decided_value()` answers with the valid value while nothing is decided": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "match r.2 { Some((q, v)) => d.round_state.decision == Some(RoundValue { value: v, round: q }), None => d.round_state.decision is None },"
+   ]
+  ]
+ },
+ "wrong port: a decided validator that sees votes of a later round enters it and forgets its decision": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "settled_but::<Ctx>(vk, pk, rs2, l2, z),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "ensures position::<Ctx>(next_of::<Ctx>(s, me, who, d.0, d.1).s) == advance::<Ctx>(position::<Ctx>(s), d),"
+   ]
+  ]
+ },
+ "wrong port: a fresh proposal is compared with the valid value, not with the lock (L23)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { step: Step::Prevote, ..s }, timers_v(s.scheduled_timeouts), votes_for_it::<Ctx>(s, *me, VoteType::Prevote, prevotes_for::<Ctx>(s, *p, p.pol_round != Round::Nil))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures fresh::<Ctx>(s, p) == ({"
+   ]
+  ]
+ },
+ "wrong port: a polka that comes after the precommit makes the validator precommit its value too (L42)": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a valid proposal is decided once two thirds have precommitted anything in its round (L49)": {
+  "errors": 7,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "assert(l.contains((r, RoundInput::ProposalAndPrecommitValue(m))));"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) matches Some(x) ==> grounded::<Ctx>(c, s, (p.round, x)),"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(d is Some && d->Some_0.1 is ProposalAndPrecommitValue);"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: a commit certificate decides the first proposal stored for its round, whatever the value it certifies": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk0, vk1, pk, rs, VoteType::Precommit, r, NilOrVal::Val(id), l),"
+   ],
+   [
+    "ports/malachite/driver/takes.rs",
+    "assert(entitled::<Ctx>(c, s, d));"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_commit::<Ctx>(pk, rs, r, id) == ({"
+   ]
+  ]
+ },
+ "wrong port: a validator that enters a new round takes the valid value as its lock": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { round: r, step: Step::Unstarted, ..s }, ISet::empty(), Some(RoundOutput::NewRound(r))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a proposer sends its valid value again with the round of its lock (L16)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "assert(n::rule::<Sh<Ctx>>(c, s, l, post, out));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a commit certificate of another height is refused, and the round state is set back to its beginning first": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures self.wf(), processed::<Ctx>(*old(self), msg, *self, r),"
+   ]
+  ]
+ },
+ "wrong port: a validator that leaves a round drops a valid value that is not of that round": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { round: r, step: Step::Unstarted, ..s }, ISet::empty(), Some(RoundOutput::NewRound(r))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: `min_expected` rounds the fraction up in place of taking the next weight, and its contract says no more than that it is some weight": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "assert forall|w: int| r == u64::MAX && 0 <= w < u64::MAX implies #[trigger] (w * p.denominator) <= all * p.numerator by { assert(!met(*p, w, all as int)); }"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "r < u64::MAX || p.numerator < p.denominator ==> r * p.denominator > all * p.numerator && (r - 1) * p.denominator <= all * p.numerator,"
+   ]
+  ]
+ },
+ "wrong port: `is_met` compares the weights alone when the fraction is one or more, and every contract below it asks for a fraction less than one": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "((c.get(id), c.sum()), (c.is_threshold_met(Threshold::Value(x), p, all), c.is_threshold_met(Threshold::Nil, p, all), c.is_threshold_met(Threshold::Any, p, all), c.is_threshold_met(Threshold::Unreached, p, all)))"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "(c.is_threshold_met(typ, Threshold::Value(x), p, all, Ghost(vals), Ghost(kv)), c.is_threshold_met(typ, Threshold::Nil, p, all, Ghost(vals), Ghost(kv)),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "c.is_threshold_met(typ, Threshold::Any, p, all, Ghost(vals), Ghost(kv)), c.is_threshold_met(typ, Threshold::Unreached, p, all, Ghost(vals), Ghost(kv)))"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures b == (weight as int * p.denominator as int > all as int * p.numerator as int),"
+   ]
+  ]
+ },
+ "wrong port: the vote keeper multiplies in 64 bits, and the host's validator set has to promise a total that leaves room for it (trait changed along with the code)": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/types.rs",
+    "3 * t::total(powers(self.vals())) <= u64::MAX;"
+   ]
+  ]
+ },
+ "wrong port: a value that the host gives for an earlier round is proposed in the present one (L18)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/glue.rs",
+    "assert(step_rules::<Ctx>(d0, d, peer) =~= asked_for::<Ctx>(d0, m));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: the proposal handed out says that it names no polka, and `raise` says the same": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/feed.rs",
+    "RoundOutput::Proposal(p) => { assert(a =~= seq![Output::<Ctx>::Propose(p)]); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures raise::<Ctx>(h, x) == ({"
+   ]
+  ]
+ },
+ "wrong port: a precommit for nil is not handed out when there is a valid value": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(outputs@ =~= o0 + raise_all::<Ctx>(old(self).round_state.height, out_v::<Ctx>(round_output)));"
+   ]
+  ]
+ },
+ "wrong port: a proposal that names a polka is not looked at when the round already has a proposal for its value": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "assert(ps[j0].1 == ok);"
+   ],
+   [
+    "ports/malachite/driver/takes.rs",
+    "amounts_to::<Ctx>(d0, Input::Proposal(p, ok)) == (match picked { Some(x) => Some((p.message.round, x)), None => None }),"
+   ],
+   [
+    "ports/malachite/driver/takes.rs",
+    "assert(l.contains((r, picked->Some_0)));"
+   ]
+  ]
+ },
+ "wrong port: a polka certificate of the earlier round that the stored proposal names is stored and not acted on (L28)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk0, vk1, pk, rs, VoteType::Prevote, r, NilOrVal::Val(id), l),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_polka::<Ctx>(pk, rs, r, id) == ({"
+   ]
+  ]
+ },
+ "wrong port: when a round starts, only the stored proposals that name no polka are looked at": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/driver/prompt.rs",
+    "assert(x is Some);"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(d is Some && d->Some_0.1 is ProposalAndPrecommitValue);"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(d is Some);"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: a vote of an unknown validator is refused as a vote of another height, and `refusal` says so too": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "!listed::<Ctx>(d, v.message.validator_address) ==> applied_ok::<Ctx>(d, Input::Vote(v), d, Err(Error::ValidatorNotFound(v.message.validator_address))),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) == reject::<Ctx>(a.me(), ms, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: a vote of a round before the present one is dropped, and `kept` allows it": {
+  "errors": 7,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_applied_none::<Ctx>(d0, msg, dh);"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round| #[trigger] b.vote_keeper.kv(q) == votes_of::<Ctx>(c, ms1, q) by { assert(a.vote_keeper.kv(q) == votes_of::<Ctx>(c, ms, q)); }"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "ensures b.vote_keeper.said(q, o) == (a.vote_keeper.said(q, o) || reports::<Ctx>(a.me(), ms, m, a.round_state.round, q, o)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert(vote_applied::<Ctx>(d0.vote_keeper, d1.vote_keeper, v, r, false, o) && f(o));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures kept::<Ctx>(d0, m, d1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures stamped::<Ctx>(a, Input::Vote(v), b) == ({"
+   ],
+   [
+    "ports/malachite/shown.rs",
+    "lemma_vote_given::<Ctx>(vk0, vk1, v, a.round_state.round, o, h, g);"
+   ]
+  ]
+ },
+ "wrong port: `record_evidence` answers true for a pair that it did not keep, and `evidence_added` leaves the answer open": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures evidence_added::<Ctx>(e, e_, x, y, kept) == ({"
+   ]
+  ]
+ },
+ "wrong port: two thirds of precommits that are complete before the host has started the round do not start the precommit timer (L47)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "ensures prompt_but::<Ctx>(d0, msg, d1, todo_of::<Ctx>(d1.pending_inputs@)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: `process` returns `Ok` with no outputs when the named proposer is no validator, in place of `Err(ProposerNotFound)`": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_processed::<Ctx>(d0, m, *self, Ok(none), more, xs);"
+   ]
+  ]
+ },
+ "wrong port: `process` returns `Ok` with no outputs when a quorum or a certificate arrives before the first round, in place of `Err(NoProposer)`": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_processed::<Ctx>(d0, m, *self, Ok(none), more, xs);"
+   ]
+  ]
+ },
+ "wrong port: while the proposer last named is no validator, a call that hands out nothing sets the driver's round back to `Nil`": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_processed::<Ctx>(d0, m, *self, Ok(none), more, xs);"
+   ]
+  ]
+ },
+ "wrong port: the precommit timer is not started when the prevote timer of the round was; `has`, by which the timers are read, says that it was (definition changed with the code)": {
+  "errors": 9,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures b == is_new(old(s).scheduled_timeouts, k), set_too(old(s).scheduled_timeouts, k, s.scheduled_timeouts), *s == (RoundState::<Ctx> { scheduled_timeouts: s.scheduled_timeouts, ..*old(s) }),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures r.0.bits == 0, unset(r.0), r.1 == is_new(*old(t), k), set_too(*old(t), k, *t),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures timers_v(t) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "rs.scheduled_timeouts.has(TimeoutKind::Precommit) == timers_v(rs.scheduled_timeouts).contains(Clock::Precommit),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "rs.step != Step::Unstarted && reached_any::<Ctx>(vk, rs.round, VoteType::Precommit) ==> timers_v(rs.scheduled_timeouts).contains(Clock::Precommit),"
+   ]
+  ]
+ },
+ "wrong port: while the round holds a proposal that names a polka of this round or a later one, a polka for any other value leaves no lock and no precommit": {
+  "errors": 10,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "assert(stray::<Ctx>(pk1, rs.round, x));"
+   ],
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk, vk1, pk, rs, v.message.typ, v.message.round, v.message.value, l),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert(first_for::<Ctx>(pk, rs.round, x) is Some);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert(first_for::<Ctx>(pk1, rs1.round, y) is Some);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_threshold::<Ctx>(pk, rs, th, r) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures stray::<Ctx>(pk, r, id) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "rs.step == Step::Prevote && reached_any::<Ctx>(vk, rs.round, VoteType::Prevote) && !timers_v(rs.scheduled_timeouts).contains(Clock::Prevote)"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert((|th: VKOutput<ValueId<Ctx>>| mux_threshold::<Ctx>(pk, s, th, r)) =~="
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: `is_threshold_met` answers true for `Threshold::Unreached`, with no votes at all; the contracts of the three functions that ask say the same": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "r.2 == (power(vals, voted::<Ctx>(kv, typ)) * p.denominator > all * p.numerator), !r.3,"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "r.2 == quorum(k.vals(), voted::<Ctx>(k.kv(round), typ)), !r.3, r.4 == total(k.vals()),"
+   ]
+  ]
+ },
+ "wrong port: a synced value is decided when a commit certificate of its round is stored, whatever value that certifies; `refusal` says the same": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/driver/glue.rs",
+    "assert(may::<Ctx>(d0, d, peer));"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) == reject::<Ctx>(a.me(), ms, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: a decided validator hands out `Decide` again whenever a proposal with a quorum of precommits is fed to it": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/glue.rs",
+    "assert(step_rules::<Ctx>(d0, d, peer) =~= asked_for::<Ctx>(d0, m));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: when the prevote timer ends (L61) the validator precommits its valid value in place of nil": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: at the prevote step the polka of an earlier round that the proposal names makes the validator lock and precommit its value": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(l2.contains(y));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "ensures position::<Ctx>(next_of::<Ctx>(s, me, who, d.0, d.1).s) == advance::<Ctx>(position::<Ctx>(s), d),"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: a valid proposal that arrives is decided on two thirds of prevotes for its value (L49 read with the wrong kind of vote), in the multiplexer and its model": {
+  "errors": 7,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "assert(l.contains((r, RoundInput::ProposalAndPrecommitValue(m))));"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) matches Some(x) ==> grounded::<Ctx>(c, s, (p.round, x)),"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(d is Some && d->Some_0.1 is ProposalAndPrecommitValue);"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: a commit certificate is taken whatever height it is for, and `refusal` does not refuse one of another height": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_certificate_justifies::<Ctx>(d0.me(), dh.st(), cert.spec_votes(), commit_signers::<Ctx>(cert), VoteType::Precommit, round, cert.value_id, self.round_certificate->Some_0);"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "let round_input = self.store_and_multiplex_commit_certificate(certificate);"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_commit_fit::<Ctx>(d0, dh, dr, dm, cert, d); }"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "b.heard() == a.heard() + took::<Ctx>(a.me(), k),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round| #[trigger] b.vote_keeper.kv(q) == votes_of::<Ctx>(c, ms1, q) by { assert(a.vote_keeper.kv(q) == votes_of::<Ctx>(c, ms, q)); }"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) == reject::<Ctx>(a.me(), ms, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/shown.rs",
+    "assert(new.votes.contains(vs[i]));"
+   ]
+  ]
+ },
+ "wrong port: prevoting a proposal on an earlier polka (L28) that outranks the lock also drops the lock, which Algorithm 1 does only by a new polka (L36)": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { step: Step::Prevote, ..s }, timers_v(s.scheduled_timeouts), votes_for_it::<Ctx>(s, *me, VoteType::Prevote, prevotes_for::<Ctx>(s, *p, p.pol_round != Round::Nil))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: prevoting a fresh proposal (L22) also makes it the valid value, with no polka for it": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { step: Step::Prevote, ..s }, timers_v(s.scheduled_timeouts), votes_for_it::<Ctx>(s, *me, VoteType::Prevote, prevotes_for::<Ctx>(s, *p, p.pol_round != Round::Nil))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: the `FinalizeHeight` timer puts the round state back to its beginning": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures applied_ok::<Ctx>(*old(self), Input::TimeoutElapsed(timeout), *self, r),"
+   ]
+  ]
+ },
+ "wrong port: a quorum of precommits of another round for the decided value replaces the round of the decision": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/glue.rs",
+    "assert(step_rules::<Ctx>(d0, d, peer) =~= asked_for::<Ctx>(d0, m));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: when a vote is counted, two thirds are taken of the voting power that has voted in the round, not of the whole set": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "let threshold = compute_threshold(vote.message.vote_type(), &per_round, vote.message.value(), self.threshold_params, present, Ghost(vals), Ghost(q));"
+   ]
+  ]
+ },
+ "wrong port: `min_expected` never asks for more than the total, and its contract leaves fractions of one or more to be the total": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "assert forall|w: int| r == u64::MAX && 0 <= w < u64::MAX implies #[trigger] (w * p.denominator) <= all * p.numerator by { assert(!met(*p, w, all as int)); }"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "r < u64::MAX || p.numerator < p.denominator ==> r * p.denominator > all * p.numerator && (r - 1) * p.denominator <= all * p.numerator,"
+   ]
+  ]
+ },
+ "wrong port: each vote cast is handed out twice, to be sent again in case the first is lost": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(outputs@ =~= o0 + raise_all::<Ctx>(old(self).round_state.height, out_v::<Ctx>(round_output)));"
+   ]
+  ]
+ },
+ "wrong port: when the propose timer ends (L57) the validator prevotes its valid value in place of nil": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a polka certificate for a value with no stored proposal is stored and starts no prevote timer, in the multiplexer and its model": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk0, vk1, pk, rs, VoteType::Prevote, r, NilOrVal::Val(id), l),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_polka::<Ctx>(pk, rs, r, id) == ({"
+   ]
+  ]
+ },
+ "wrong port: the precommit timer is started only once the validator itself is at the precommit step": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "ensures prompt_but::<Ctx>(d0, msg, d1, todo_of::<Ctx>(d1.pending_inputs@)),"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(y != d);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: the polka certificate a peer sent is kept as it came, in place of one made of the votes counted; what a sound keeper is stays as it was": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "poured::<Ctx>(old(self).vote_keeper, self.vote_keeper, certificate.round, certificate.spec_votes()),"
+   ]
+  ]
+ },
+ "wrong port: `detect_equivocation` returns the two votes but keeps the new one paired with itself; `equivocates` no longer asks for two values": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "({"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "self.wf(), vote_compared::<Ctx>(*old(self), vote, *self, r),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert forall|a: Ctx::Address, i: int| #![trigger e.pairs(a)[i]] equivocates::<Ctx>(e.pairs(a)[i], a) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures equivocates::<Ctx>(p, a) == ({"
+   ]
+  ]
+ },
+ "wrong port: `decided_value()` names the round the driver is at, not the round of the decision": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "match r.2 { Some((q, v)) => d.round_state.decision == Some(RoundValue { value: v, round: q }), None => d.round_state.decision is None },"
+   ]
+  ]
+ },
+ "wrong port: the `Decide` handed out carries the valid value, when there is one, in place of the decided one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(outputs@ =~= o0 + raise_all::<Ctx>(old(self).round_state.height, out_v::<Ctx>(round_output)));"
+   ]
+  ]
+ },
+ "wrong port: a lock older than the round before no longer holds when a fresh proposal is voted on (L23), and `fresh` says the same": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { step: Step::Prevote, ..s }, timers_v(s.scheduled_timeouts), votes_for_it::<Ctx>(s, *me, VoteType::Prevote, prevotes_for::<Ctx>(s, *p, p.pol_round != Round::Nil))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures fresh::<Ctx>(s, p) == ({"
+   ]
+  ]
+ },
+ "wrong port: a validator that holds a lock and precommits another value on its polka (L36) keeps the old lock (L38)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a valid proposal that arrives is decided when its round has a commit certificate, whatever value that certifies": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/driver/coupling.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) matches Some(x) ==> grounded::<Ctx>(c, s, (p.round, x)),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: the vote keeper calls precommits for a value a quorum at more than one third, in place of two": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "r.0 == quorum(k.vals(), casts::<Ctx>(k.kv(round), typ, NilOrVal::Val(id))), r.1 == quorum(k.vals(), casts::<Ctx>(k.kv(round), typ, NilOrVal::Nil)),"
+   ],
+   [
+    "ports/malachite/driver/mux.rs",
+    "ensures r == mux_prop::<Ctx>(self.vote_keeper, self.round_state, proposal, validity),"
+   ]
+  ]
+ },
+ "wrong port: a polka noticed after the precommit (L42) makes the value valid with the round of the polka that the proposal names, not with the present round": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "implies (z matches Some(p) && p.rs.round == rs2.round && lacks_valid::<Ctx>(p.vk, p.pk, p.rs, id)) by {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a validator that precommits again the value it is locked on keeps the lock's first round (L38)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: precommitting nil (L44, L61) drops the valid value": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: recording a pair of equivocating proposals drops the valid value when it is the value of one of them": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_evidence_only::<Ctx>(*old(self), *self); }"
+   ]
+  ]
+ },
+ "wrong port: `ThresholdParam::new(n, d)` swaps the two numbers; `ThresholdParams::default()` writes its fields itself and is right": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "o.0.numerator == numerator, o.0.denominator == denominator, o.1 == Round::Some(n), *o.2 == v.address, o.3 == v.voting_power, o.4.value == x, o.4.round == r,"
+   ]
+  ]
+ },
+ "wrong port: `Validator::voting_power()` answers at most 2^32 - 1; the vote keeper reads the field itself and counts right": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "o.0.numerator == numerator, o.0.denominator == denominator, o.1 == Round::Some(n), *o.2 == v.address, o.3 == v.voting_power, o.4.value == x, o.4.round == r,"
+   ]
+  ]
+ },
+ "wrong port: a vote finds `Any` reached when two thirds have voted in the round, prevotes and precommits taken together": {
+  "errors": 7,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk, vk1, pk, rs, v.message.typ, v.message.round, v.message.value, l),"
+   ],
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures says_of::<Ctx>(vk1.vals(), vk1.kv(v.message.round), v, now) matches Some(o) ==>"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "assert(false);"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "assert(say is Some);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "backed::<Ctx>(vals, kv, r, o) == match o {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures says_of::<Ctx>(vals, kv, v, now) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures threshold_of::<Ctx>(vals, kv, k, id) == ({"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert forall|o: Output<ValueId<Ctx>>| #[trigger] p1.emitted_outputs.has(o) implies backed::<Ctx>(vals, kv1, r, o) by {"
+   ]
+  ]
+ },
+ "wrong port: for an invalid proposal the validator goes to the prevote step and sends no prevote (L26)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "assert(n::rule::<Sh<Ctx>>(c, s, l, post, out));"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures applied_ok::<Ctx>(d0, msg, d2, r),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: entering a round announces the round that was left": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { round: r, step: Step::Unstarted, ..s }, ISet::empty(), Some(RoundOutput::NewRound(r))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_applied::<Ctx>(d0, msg, d0, d, false, d1, *self, fed_output);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: at a step change two thirds of any prevotes are looked for before two thirds for nil": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(b[0] == VKOutput::<ValueId<Ctx>>::PolkaNil);"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(non_value::<Ctx>(vk, r) == ref_non_value::<Ctx>(b, r));"
+   ]
+  ]
+ },
+ "wrong port: a later round is skipped to only when more than one third have sent votes of one and the same kind in it": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "assert(vk.said(r, o));"
+   ],
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures says_of::<Ctx>(vk1.vals(), vk1.kv(v.message.round), v, now) matches Some(o) ==>"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round| #[trigger] answer::<Ctx>(a.vote_keeper, v, q, false) == unsaid::<Ctx>(c, ms, h, v, q) by {"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "ensures b.vote_keeper.said(q, o) == (a.vote_keeper.said(q, o) || reports::<Ctx>(a.me(), ms, m, a.round_state.round, q, o)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures says_of::<Ctx>(vals, kv, v, now) == ({"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert forall|o: Output<ValueId<Ctx>>| #[trigger] p1.emitted_outputs.has(o) implies backed::<Ctx>(vals, kv1, r, o) by {"
+   ]
+  ]
+ },
+ "wrong port: an invalid proposal that arrives at the propose step is stored, and the prevote for nil waits for the propose timer": {
+  "errors": 8,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "assert(mux_prop::<Ctx>(vk, rs, m, ok) is Some);"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "assert(x is Some);"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) matches Some(x) && (x is ProposalAndPrecommitValue || prevotes::<Ctx>(rs, (rs.round, x))),"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(d is Some);"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: at a step change only the first proposal stored for the round is looked at": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/driver/coupling.rs",
+    "assert(x == a[j]);"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "assert(x == mux_threshold::<Ctx>(pk, rs, th, r));"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "lemma_threshold_grounded::<Ctx>(c, vk, pk, rs, s, th, r);"
+   ],
+   [
+    "ports/malachite/driver/feed.rs",
+    "assert(a[j] == x);"
+   ],
+   [
+    "ports/malachite/driver/feed.rs",
+    "assert(x == mux_threshold::<Ctx>(pk, rs, b[j - a.len()], r));"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "assert(d.pending_inputs@[j] == x->Some_0);"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "assert(l.contains(x->Some_0));"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(m.contains(d->Some_0));"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(m.contains(m[a.len() + j]));"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(m[a.len() + j] == mux_threshold::<Ctx>(pk, rs, b[j], r));"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(m[j] == d->Some_0);"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(m[j] == x);"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "ensures mux_step::<Ctx>(vk, pk, s, r) == ref_mux_step::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r),"
+   ]
+  ]
+ },
+ "wrong port: when the proposer last named is no validator the call fails with `NoProposer`, as if none had been named; `no_proposer` says the same": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "r matches Err(e) ==> e == (match d.proposer { None => Error::<Ctx>::NoProposer(d.round_state.height, d.round_state.round), Some(p) => Error::<Ctx>::ProposerNotFound(p) }),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(r == Err::<Option<RoundOutput<Ctx>>, Error<Ctx>>(Error::ProposerNotFound(proposer)));"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "ensures counted::<Ctx>(a.me(), ms, a, k),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: `Round::new(0)` is `Round::Nil`, as where 0 means \"not set\"; `increment` builds the next round itself and is right": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "o.0.numerator == numerator, o.0.denominator == denominator, o.1 == Round::Some(n), *o.2 == v.address, o.3 == v.voting_power, o.4.value == x, o.4.round == r,"
+   ]
+  ]
+ },
+ "wrong port: the machine has one more function, `forget_round(r)`, which drops the votes stored for a round to save memory; it is a new kind of `Call`": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round, o: VKOutput<ValueId<Ctx>>| #[trigger] b.vote_keeper.said(q, o) == a.vote_keeper.said(q, o) by {}"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round, o: VKOutput<ValueId<Ctx>>| #[trigger] vk0.said(q, o) implies vk1.said(q, o) by {}"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round| #[trigger] b.vote_keeper.kv(q) == votes_of::<Ctx>(b.me(), ms, q) by { assert(a.vote_keeper.kv(q) == votes_of::<Ctx>(a.me(), ms, q)); }"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round| #[trigger] vk0.polka(q) == vk1.polka(q) by {}"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "k is Process || k is CompareVote || k is RecordProposals || k is TakeVoteEvidence || k is TakeProposalEvidence,"
+   ]
+  ]
+ },
+ "wrong port: after a commit certificate the vote keeper notes that it has told of two thirds of any precommits, though it has not": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/mux.rs",
+    "poured_told::<Ctx>(old(self).vote_keeper, self.vote_keeper, certificate.round, certificate.spec_votes(), old(self).round_state.round),"
+   ]
+  ]
+ },
+ "wrong port: `EvidenceMap::add` keeps one pair against a validator and drops every later one without a word; the vote keeper adds with a function of its own, which is right": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: `EvidenceMap::add` for proposals takes no pair whose two proposals have the same value, though they name different polkas; the proposal keeper adds with a function of its own, which is right": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: the certificate for entering a round that is made of a polka certificate lists the signatures as precommits; `polka_sigs` says the same": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_certificate_justifies::<Ctx>(d0.me(), dh.st(), cert.spec_votes(), polka_signers::<Ctx>(cert), VoteType::Prevote, cert.round, cert.value_id, self.round_certificate->Some_0);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures polka_sigs::<Ctx>(x) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "from_polka::<Ctx>(e, z) ==> ({"
+   ],
+   [
+    "ports/malachite/shown.rs",
+    "assert forall|i: int| 0 <= i < ss.len() implies signed_vote::<Ctx>(g, (#[trigger] ss[i]).vote_type, h, e.certificate.round, ss[i].value_id, ss[i].address, ss[i].signature) by {"
+   ]
+  ]
+ },
+ "wrong port: `RoundSignature::new` drops the value of a prevote (\"only the signer counts for a skip\"); the driver makes its signatures with a function of its own, which is right": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures r.vote_type == typ, r.value_id == value, r.address == a, r.signature == signature,"
+   ]
+  ]
+ },
+ "wrong port: recording a pair of equivocating proposals drops the valid value when it is the value of one of them; `proposals_recorded` allows it": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_evidence_only::<Ctx>(*old(self), *self); }"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "proposals_recorded::<Ctx>(d0, x, y, d1, kept) == {"
+   ]
+  ]
+ },
+ "wrong port: a decision by `SyncDecision` is made and not handed out, since the host has the value already": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures applied_ok::<Ctx>(*old(self), Input::SyncDecision(proposal), *self, r),"
+   ]
+  ]
+ },
+ "wrong port: `decided_value()` answers `None` when the decision is of an earlier round than the driver's; its contract says the same": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "match r.2 { Some((q, v)) => d.round_state.decision == Some(RoundValue { value: v, round: q }), None => d.round_state.decision is None },"
+   ]
+  ]
+ },
+ "wrong port: when the precommit timer ends (L65) the validator starts the same round once more, not the next one": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_applied::<Ctx>(d0, msg, d0, d, false, d1, *self, fed_output);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "ensures position::<Ctx>(next_of::<Ctx>(s, me, who, d.0, d.1).s) == advance::<Ctx>(position::<Ctx>(s), d),"
+   ]
+  ]
+ },
+ "wrong port: a validator locked on another value prevotes the value of its lock, not nil, when a fresh proposal comes (L23, L26)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "turns::<Ctx>(t.0, RoundState { step: Step::Prevote, ..s }, timers_v(s.scheduled_timeouts), votes_for_it::<Ctx>(s, *me, VoteType::Prevote, prevotes_for::<Ctx>(s, *p, p.pol_round != Round::Nil))),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures fresh::<Ctx>(s, p) == ({"
+   ]
+  ]
+ },
+ "wrong port: a valid proposal of an earlier round is decided on the precommits of the present round, not of its own (L49)": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "assert(l.contains((r, RoundInput::ProposalAndPrecommitValue(m))));"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) matches Some(x) ==> grounded::<Ctx>(c, s, (p.round, x)),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_prop::<Ctx>(vk, rs, p, ok) == ({"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: a synced value is decided also when the driver has only a polka certificate for it, and `refusal` says the same": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/driver/glue.rs",
+    "assert(may::<Ctx>(d0, d, peer));"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) == reject::<Ctx>(a.me(), ms, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: a polka noticed after the precommit (L42) sets the valid value only if there is none yet": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/settled.rs",
+    "implies (z matches Some(p) && p.rs.round == rs2.round && lacks_valid::<Ctx>(p.vk, p.pk, p.rs, id)) by {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a proposer that holds a lock proposes the value of the lock, not its valid value (L15-L16)": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "assert(n::rule::<Sh<Ctx>>(c, s, l, post, out));"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "assert(out =~= seq![t::Out::<Sh<Ctx>>::Schedule(t::Clock::Propose, s.round), t::Out::<Sh<Ctx>>::GetValue(s.round)]);"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: a decision (L49) clears the lock and the valid value, which are not needed any more": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "if let Some(d) = s.decision { t.1.next_state == s && t.1.output is None && t.1.valid == (d.value.spec_id() == p.value.spec_id()) }"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ],
+   [
+    "ports/malachite/state_machine/state_machine.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: a commit certificate of a later round for another value clears the valid value, which will not be decided any more": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { assert(dr.me() == dh.me() && dr.st() == dh.st()); assert(dr.held()); lemma_held_keepers::<Ctx>(dr); }"
+   ]
+  ]
+ },
+ "wrong port: a round is skipped to when the others are no quorum without its voters: at one third exactly, not only at more; `skips` says the same": {
+  "errors": 7,
+  "at": [
+   [
+    "ports/malachite/driver/claims.rs",
+    "assert(!skips::<Ctx>(vals, vk.kv(r)));"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "ensures n::has_skip::<Sh<Ctx>>(c.vals, s.votes, c.height, rv(r)),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(kv.len() > 0) by { if kv.len() == 0 { lemma_power_none(vals, seen::<Ctx>(kv)); } }"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "lemma_made_justifies::<Ctx>(c, self.vote_keeper, self.st(), self.round_certificate->Some_0, vote_round, vote_round, RoundCertificateType::Skip, votes, seen::<Ctx>(kv));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "backed::<Ctx>(vals, kv, r, o) == match o {"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures one_correct(vk.vals(), seen::<Ctx>(vk.kv(r))),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures says_of::<Ctx>(vals, kv, v, now) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "skips::<Ctx>(vals, kv) == one_correct(vals, seen::<Ctx>(kv)),"
+   ]
+  ]
+ },
+ "wrong port: the vote keeper looks for two thirds of any votes before two thirds for the value; `threshold_of` says the same": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk, vk1, pk, rs, v.message.typ, v.message.round, v.message.value, l),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures says_of::<Ctx>(vals, kv, v, now) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures threshold_of::<Ctx>(vals, kv, k, id) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "vote_applied::<Ctx>(k, k_, v, now, over, out) == ({"
+   ],
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "assert forall|id: ValueId<Ctx>| two_thirds(vals, #[trigger] tally::<Ctx>(vals, kv1, VoteType::Prevote, NilOrVal::Val(id))) implies p1.polka_certificate is Some by {"
+   ]
+  ]
+ },
+ "wrong port: the host is asked for a value (L18) in round 0 only; in a later round the driver starts the propose timer and does not ask": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(outputs@ =~= o0 + raise_all::<Ctx>(old(self).round_state.height, out_v::<Ctx>(round_output)));"
+   ]
+  ]
+ },
+ "wrong port: two thirds of any precommits (L47) start a prevote timer in place of the precommit timer; the driver notes the right one": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/contracts.rs",
+    "ensures by_the_book::<Ctx>(s, *me, *who, at, x, t),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures next_of::<Ctx>(s, me, proposer, input_round, input) == ({"
+   ]
+  ]
+ },
+ "wrong port: `Machine` has one more function, `process_votes(Vec)`, which calls `process` for each vote and, at the first one that is refused, returns its error alone: the outputs of the votes before it are dropped": {
+  "errors": 1,
+  "at": [
+   [
+    "stated.py",
+    "not said again:"
+   ],
+   [
+    "stated.py",
+    "cases/malachite-ported/src/ports/malachite/machine.rs: machine::impl&%2::process_votes"
+   ]
+  ]
+ },
+ "wrong port: a commit certificate for the present round whose proposal is missing does nothing (L47), in the multiplexer and its model": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk0, vk1, pk, rs, VoteType::Precommit, r, NilOrVal::Val(id), l),"
+   ],
+   [
+    "ports/malachite/driver/prompt.rs",
+    "ensures r == rs.round, ({"
+   ],
+   [
+    "ports/malachite/driver/takes.rs",
+    "assert(entitled::<Ctx>(c, s, d));"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_commit::<Ctx>(pk, rs, r, id) == ({"
+   ]
+  ]
+ },
+ "wrong port: a commit certificate of a round before the present one is taken for old news: its value is not decided, though the valid proposal is there": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk0, vk1, pk, rs, VoteType::Precommit, r, NilOrVal::Val(id), l),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_commit::<Ctx>(pk, rs, r, id) == ({"
+   ]
+  ]
+ },
+ "wrong port: when a round begins, the stored proposals are looked at for a prevote only, not for a decision (L49): \"a round that has just begun has no precommits\"": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/driver/settled.rs",
+    "assert(d is Some && d->Some_0.1 is ProposalAndPrecommitValue);"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: a polka certificate for the present round starts the prevote timer (L34) also when the valid proposal for its value is stored: L36 is not followed": {
+  "errors": 4,
+  "at": [
+   [
+    "ports/malachite/driver/arrivals.rs",
+    "ensures news::<Ctx>(vk0, vk1, pk, rs, VoteType::Prevote, r, NilOrVal::Val(id), l),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) is None ==> amounts_to::<Ctx>(a, m) == select_action::<Ctx>(a.me(), ms, h, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures mux_polka::<Ctx>(pk, rs, r, id) == ({"
+   ]
+  ]
+ },
+ "wrong port: starting a round drops the certificate for entering it, which has served its purpose": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(taken::<Ctx>(d0, msg, dm));"
+   ]
+  ]
+ },
+ "wrong port: `CertificateNotFound` names the round the driver is at, not the round of the synced value; `refusal` says the same": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/memory.rs",
+    "refusal::<Ctx>(a, m) == reject::<Ctx>(a.me(), ms, m),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "wrong port: the room for a round's votes is taken for as many votes as the set has voting power, not for two votes a validator": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "let fresh = PerRound::with_expected_number_of_votes(total_weight as usize, Tracked(&self.validator_set));"
+   ]
+  ]
+ },
+ "wrong port: `restore_precommits(round, value)` returns every vote stored for the round, prevotes and other values included; its contract says the same": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "r.2@ == d.vote_keeper.kv(round).filter(|v: SignedVote<Ctx>| v.message.typ == VoteType::Precommit && v.message.value == NilOrVal::Val(*id)),"
+   ]
+  ]
+ },
+ "wrong port: a second commit certificate for the same round and value is joined with the first: the signatures of both, one list after the other": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "k.wf(), k.commit_certificates.spec_get(x.round) == Some(x), forall|q: Round| q != x.round ==> #[trigger] k.commit_certificates.spec_get(q) == old(k).commit_certificates.spec_get(q),"
+   ],
+   [
+    "ports/malachite/driver/mux.rs",
+    "forall|q: Round| #[trigger] self.vote_keeper.commit_certificates.spec_get(q) =="
+   ]
+  ]
+ },
+ "wrong port: a validator's later vote for another value takes the place of its first one, as if it were certified; `kept` says the same": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures k.wf(), vote_applied::<Ctx>(*old(k), *k, vote, now, certified, r),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_applied_none::<Ctx>(d0, msg, dk); }"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_vote_taken::<Ctx>(d0, dh, dk, v, kept_output); }"
+   ],
+   [
+    "ports/malachite/driver/takes.rs",
+    "taken::<Ctx>(d0, Input::Vote(v), dk), dk.held(), o == answer::<Ctx>(d0.vote_keeper, v, d0.round_state.round, false),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "ensures b.vote_keeper.said(q, o) == (a.vote_keeper.said(q, o) || reports::<Ctx>(a.me(), ms, m, a.round_state.round, q, o)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures kept::<Ctx>(d0, m, d1) == ({"
+   ],
+   [
+    "ports/malachite/shown.rs",
+    "lemma_vote_given::<Ctx>(vk0, vk1, v, a.round_state.round, o, h, g);"
+   ]
+  ]
+ },
+ "wrong port: a vote for a round more than ten after the driver's is dropped without a word, against a flood of votes; `kept` allows it": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures applied_ok::<Ctx>(*old(self), Input::Vote(vote), *self, r),"
+   ],
+   [
+    "ports/malachite/driver/takes.rs",
+    "taken::<Ctx>(d0, Input::Vote(v), dk), dk.held(), o == answer::<Ctx>(d0.vote_keeper, v, d0.round_state.round, false),"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "ensures b.vote_keeper.said(q, o) == (a.vote_keeper.said(q, o) || reports::<Ctx>(a.me(), ms, m, a.round_state.round, q, o)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures kept::<Ctx>(d0, m, d1) == ({"
+   ],
+   [
+    "ports/malachite/shown.rs",
+    "lemma_vote_given::<Ctx>(vk0, vk1, v, a.round_state.round, o, h, g);"
+   ]
+  ]
+ },
+ "wrong port: a decision by `SyncDecision` is made and not handed out, since the host has the value already; and the driver's contract allows it": {
+  "errors": 5,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "refusal::<Ctx>(*old(d), m) is None ==> {"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "assert(self.handed() == d0.handed() + xs);"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "ensures applied_ok::<Ctx>(*old(self), Input::SyncDecision(proposal), *self, r),"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "going::<Ctx>(d0, m, *self, more, xs, outputs@, h),"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "b.handed() == a.handed() + lower_all::<Ctx>(outputs_of::<Ctx>(k)),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "processed::<Ctx>(d0, m, d1, r) == match refusal::<Ctx>(d0, m) {"
+   ]
+  ]
+ },
+ "wrong port: a commit certificate of a later round for another value clears the valid value, which will not be decided any more; and the fields need not be the model's": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/driver/claims.rs",
+    "ensures d.state() == d.st(),"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "_ => { assert(n::rule::<Sh<Ctx>>(c, s, l, post, out)); },"
+   ],
+   [
+    "ports/malachite/driver/coupling.rs",
+    "assert(n::rule::<Sh<Ctx>>(c, s, l, post, out));"
+   ],
+   [
+    "ports/malachite/driver/driver.rs",
+    "proof { lemma_commit_fit::<Ctx>(d0, dh, dr, dm, cert, d); }"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures same::<Ctx>(rs, s) == ({"
+   ]
+  ]
+ },
+ "wrong port: the host is asked for a value (L18) in round 0 only; in a later round the driver starts the propose timer and does not ask; and the outputs are compared without that question": {
+  "errors": 6,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "refusal::<Ctx>(*old(d), m) is None ==> {"
+   ],
+   [
+    "ports/malachite/driver/feed.rs",
+    "exactly::<Ctx>(d.round_state.height, raise_all::<Ctx>(d.round_state.height, out_v::<Ctx>(o)), out_v::<Ctx>(o)),"
+   ],
+   [
+    "ports/malachite/driver/output.rs",
+    "ensures exactly::<Ctx>(h, Seq::empty(), Seq::empty()),"
+   ],
+   [
+    "ports/malachite/driver/output.rs",
+    "ensures exactly::<Ctx>(h, os + ps, xs + ys),"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "b.handed() == a.handed() + lower_all::<Ctx>(outputs_of::<Ctx>(k)),"
+   ],
+   [
+    "ports/malachite/exec_bridge.rs",
+    "exactly::<Ctx>(a.round_state.height, outputs_of::<Ctx>(k), lower_all::<Ctx>(outputs_of::<Ctx>(k))),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "assert(os[i] == raise::<Ctx>(h, xs[i]));"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "exactly::<Ctx>(h, os, xs) == (os == raise_all::<Ctx>(h, xs) && lower_all::<Ctx>(os) == xs),"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "exactly::<Ctx>(h, os, xs) ==> os.len() == xs.len(),"
+   ]
+  ]
+ },
+ "wrong port: starting a round drops the certificate for entering it, which has served its purpose; and the driver's contract allows it": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures restamped::<Ctx>(d0, d1) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "passport::<Ctx>(d0, new, d1) == {"
+   ]
+  ]
+ },
+ "wrong port: when a round begins, the stored proposals are looked at for a prevote only, not for a decision (L49): \"a round that has just begun has no precommits\"; and a decision may be left undone if it was there before the call, in whatever step": {
+  "errors": 3,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures done_decide::<Ctx>(vk, pk, rs, l, z) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "if valid_first::<Ctx>(pk1, r, id) && decidable::<Ctx>(vk1, r, id) && !(valid_first::<Ctx>(pk, r, id) && decidable::<Ctx>(vk, r, id) && started) { assert(w_decide::<Ctx>(l)); }"
+   ],
+   [
+    "ports/malachite/reference.rs",
+    "assert(mux_each::<Ctx>(vk, pk, s, r, ps.last()) == ref_mux_each::<Ctx>(contents::<Ctx>(vk, pk), position::<Ctx>(s), r, ps.last()));"
+   ]
+  ]
+ },
+ "wrong port: the room for a round's votes is taken for as many votes as the set has voting power, not for two votes a validator; and the function that makes the room asks for nothing": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/contracts.rs",
+    "ensures call_requires(PerRound::<Ctx>::with_expected_number_of_votes, (expected, set)) == (expected <= 2 * set@.vals().len()),"
+   ]
+  ]
+ },
+ "wrong port: the room for a round's votes is taken for as many votes as the set has voting power, not for two votes a validator; and the vote keeper makes the room itself": {
+  "errors": 1,
+  "at": [
+   [
+    "stated.py",
+    "room asked for elsewhere:"
+   ],
+   [
+    "stated.py",
+    "votekeeper/keeper.rs: with_capacity(total_weight as usize)"
+   ]
+  ]
+ },
+ "wrong port: `Machine` has one more function, `process_votes(Vec)`, which calls `process` for each vote and, at the first one that is refused, returns its error alone: the outputs of the votes before it are dropped; it is a method of a trait of the port's own": {
+  "errors": 1,
+  "at": [
+   [
+    "stated.py",
+    "another trait:"
+   ],
+   [
+    "stated.py",
+    "machine.rs: Batch"
+   ]
+  ]
+ },
+ "views: interpret an arbitrary non-nil vote ID as nil": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures idv(x) == match x { NilOrVal::Nil => None, NilOrVal::Val(y) => Some(y) },"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "idv(v.value) == (match v.value { NilOrVal::Nil => None, NilOrVal::Val(id) => Some(id) }),"
+   ]
+  ]
+ },
+ "views: forbid every output sequence, even a correct one": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "exactly::<Ctx>(h, os, xs) == (os == raise_all::<Ctx>(h, xs) && lower_all::<Ctx>(os) == xs),"
+   ]
+  ]
+ },
+ "views: exclude a driver with a lock from the invariant": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures d.wf() == ({"
+   ]
+  ]
+ },
+ "views: allow a stale last precommit in the driver invariant": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures d.held() == ({"
+   ]
+  ]
+ },
+ "reference: count the vote from the prior votes without adding the vote": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "answer::<Ctx>(k, v, now, over) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "vote_applied::<Ctx>(k, k_, v, now, over, out) == ({"
+   ]
+  ]
+ },
+ "reference: ignore the prefix of inputs in a vote tally": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/memory.rs",
+    "assert forall|q: Round| #[trigger] answer::<Ctx>(a.vote_keeper, v, q, false) == unsaid::<Ctx>(c, ms, h, v, q) by {"
+   ],
+   [
+    "ports/malachite/memory.rs",
+    "ensures b.vote_keeper.said(q, o) == (a.vote_keeper.said(q, o) || reports::<Ctx>(a.me(), ms, m, a.round_state.round, q, o)),"
+   ]
+  ]
+ },
+ "reference: take in a vote of a nonmember": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "eligible::<Ctx>(c, m) == (match m {"
+   ]
+  ]
+ },
+ "reference: skip the history comparison on the first call": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures counted_from_inputs::<Ctx>(m) == ({"
+   ]
+  ]
+ },
+ "vote evidence: pair insertion uses structural equality on the first side": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/evidence.rs",
+    "assert(here == same_pair(p0[i as int], existing, conflicting));"
+   ]
+  ]
+ },
+ "vote evidence: the membership search compares extensions": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/votekeeper/keeper.rs",
+    "invariant 0 <= i <= pairs@.len(), pairs@ == self.evidence.pairs(vote.message.validator_address), forall|j: int| 0 <= j < i ==> !(same_vote((#[trigger] pairs@[j]).0, *vote) || same_vote(pairs@[j].1, *vote)),"
+   ]
+  ]
+ },
+ "vote evidence: the comparison and its contract both erase the outer signature": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "same_vote(a, b) == (a.signature == b.signature && a.message.typ == b.message.typ && a.message.height == b.message.height"
+   ]
+  ]
+ },
+ "vote evidence: the comparison and its contract both require an equal extension": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "same_vote(a, b) == (a.signature == b.signature && a.message.typ == b.message.typ && a.message.height == b.message.height"
+   ]
+  ]
+ },
+ "value agreement: remove the identifier law from the conclusion": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/exec_bridge.rs",
+    "agree_values::<Ctx>(ms),"
+   ]
+  ]
+ },
+ "value agreement: require constant identifiers for the corollary": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures unique_ids::<Ctx>() == ({"
+   ]
+  ]
+ },
+ "reference: discard announcements made by commit certificates": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures reports::<Ctx>(c, ms, m, now, q, o) == ({"
+   ]
+  ]
+ },
+ "reference: allow a repeated announcement to select a new action": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures unsaid::<Ctx>(c, ms, h, v, now) == ({"
+   ]
+  ]
+ },
+ "reference: treat every named proposer as a member": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures available::<Ctx>(c, who) == ({"
+   ]
+  ]
+ },
+ "reference: ignore the certificate ID when predicting a refusal": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures reject::<Ctx>(c, ms, m) == ({"
+   ]
+  ]
+ },
+ "reference: ignore the remaining batch when changing steps": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures batch::<Ctx>(b, w, rest) == ({"
+   ]
+  ]
+ },
+ "reference: an early precommit timeout leaves the round unchanged": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures advance::<Ctx>(s, d) == ({"
+   ]
+  ]
+ },
+ "definitions: require a present round for two distinct proposals": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures proposed_twice::<Ctx>(p, a) == ({"
+   ]
+  ]
+ },
+ "host: use the visible round for a value reply after a proposer error": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures ({"
+   ]
+  ]
+ },
+ "definitions: require a present round for a conflicting vote pair": {
+  "errors": 2,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "assert forall|a: Ctx::Address, i: int| #![trigger e.pairs(a)[i]] equivocates::<Ctx>(e.pairs(a)[i], a) == ({"
+   ],
+   [
+    "ports/malachite/published.rs",
+    "ensures equivocates::<Ctx>(p, a) == ({"
+   ]
+  ]
+ },
+ "definitions: reject a lifted commit with no signatures": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures from_commit::<Ctx>(e, x, ty, enter) == (e matches Some(y) && {"
+   ]
+  ]
+ },
+ "definitions: reject a lifted polka with no signatures": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures from_polka::<Ctx>(e, x) == (e matches Some(y) && {"
+   ]
+  ]
+ },
+ "definitions: require a keeper announcement for every vote stamp": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/published.rs",
+    "ensures stamped::<Ctx>(a, Input::Vote(v), b) == ({"
+   ]
+  ]
+ },
+ "F2: upstream's code put back": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/driver/proposal_keeper.rs",
+    "ensures r == (if self.proposals@.len() > 1 && self.proposals@[0].0.message != proposal.message { StoreProposalResult::Equivocation { existing: self.proposals@[0].0, conflicting: proposal } } else { StoreProposalResult::<Ctx>::Stored }),"
+   ]
+  ]
+ },
+ "F2: upstream's code put back, with its contracts": {
+  "errors": 1,
+  "at": [
+   [
+    "ports/malachite/shown.rs",
+    "assert(proposed_twice::<Ctx>((existing, conflicting), p.message.validator_address)) by {"
+   ]
+  ]
+ },
+ "F2: another fix, where the stored proposal is found": {
+  "errors": 0,
+  "at": []
+ }
+}
