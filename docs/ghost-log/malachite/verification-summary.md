@@ -38,4 +38,34 @@ Calls must satisfy the [host contract](host-contract.md) and can interleave acro
 
 ## Results
 
-The final checks run on this commit. The commit after it adds their logs, in `evidence/`, and their results here.
+All checks exited 0 on 2026-12-29 with Verus `0.2026.12.27.fb52791` and Rust `1.100.1`. The [gate](gate.md) lists the commands.
+
+| Check | Result |
+|---|---|
+| [`check.sh`](evidence/check.log) | 1,285 verified, 0 errors, 5 warnings. The review index covers 463 items, with 266 roots, including 40 entry points and 12 host methods. The callers in `contracts.rs` cover 201 of 201 public functions. Both trusted manifests were checked and contain zero items. |
+| [`clauses.py`](evidence/clauses-run.log) | The callers detected 312 of 335 individual postcondition deletions. The [report](evidence/clauses.log) lists the 23 missed deletions. The test does not establish whether those clauses follow from other guarantees. |
+| [`negative_controls.py`](evidence/controls.log) | Verus rejected 388 changes with the [expected errors](evidence/negative-controls.txt). Five other changes verified and failed `stated.py`. The 393 include 116 variants of the 107 wrong ports from four reviews. Two correct alternatives verified, a fix of F1 and one of F2. |
+| [`diff.sh`](evidence/diff.log) | Signed-vote equality and full extension retention, the host contract's laws on samples from the test application, paired checks in each of R1–R13, then 40,000 networks, 3,951,344 process calls and 23,764 Decide outputs. The two implementations produced the separately predicted proposal evidence and recording results. See the counts below. |
+| [`port_diff.sh`](evidence/port_diff.log) | The [ledger](port-audit.md) covers 976 token changes and 569 source ranges. For functions, 83 matched, 135 changed, 40 were unique to the port and 78 were omitted. For types and constants the respective counts were 58, 6, 5 and 24. The inventory includes 28 upstream files compared and 24 explicitly excluded. |
+| [`recovery.sh`](evidence/recovery.log) | Reproduced [F1](findings.md) on the old release. On unmodified upstream at the pin, checked the host contract's laws on samples from the test application and ran the 13 regression groups. Reproduced F2 by calls of the driver, with and without debug assertions, and through the input handler of `core-consensus`. Reproduced F3's panic with debug assertions, by one certificate and by two in a row. Without them the calls returned and the tallies were right. |
+| [`ci_local.sh lint`](evidence/ci_lint.log) | ReFlex lint passed. |
+
+The separate evidence regression checks both insertion paths and two takes. The deterministic suite completed 152 process calls across R1–R12 and 18 threshold cases in R13 in each run. From the same failed proposer lookup in R1, both drivers returned the same error for a round-1 reply within the contract and a round-0 probe outside it. The suite also includes a precommit timeout from Propose with only the propose bit set, and a proposal after Decide that increases the proposal count from one to two. Each paired call checked both step accessors and the scheduling bits independently of round-state equality. The random counts below exclude those groups. The random driver checks also recorded 33,199 moves to a new height and 186,123 paired takes of vote and proposal evidence.
+
+The [gate](gate.md#trust-review) says why the port's trusted manifest may be empty. The scans covered 41 nonempty port files and seven nonempty model files. The port trust review also checked 12 host methods and the corresponding independent declarations.
+
+### Observed differences
+
+On the networks the proposal evidence maps differed after **9,143** process calls. That is [F2](findings.md). After **67,003** calls upstream held some pair of two equal proposals. These include calls with equal maps: the test also records such pairs itself, through the call for evidence that the host finds, and there both drivers keep them. The fix of F2 does not cover those: the host must check the pairs it records.
+The explicit proposal recording results differed on **6 of 9,858** calls. An unequal map can persist through many calls. These counts measure observations, not distinct causes.
+The comparison uses the complete maps, including key counts and ordered pairs, and checks each implementation against its own prediction from the inputs.
+
+The separate 160,000 trials on single drivers permit calls outside the host contract. They completed 5,177,110 calls, with unequal maps after 37,712 calls, and such a pair in upstream after the same number.
+Upstream assertions ended 18,029 trials early. The test also ran 800,000 threshold trials.
+
+### Identifying the inputs
+
+The [logs](evidence/) record the run on the first commit of this repository, before these results and the logs were added.
+Local paths and hostnames are masked. The revision lines give the Git tree IDs of the tested directories in place of commit IDs.
+Run `git rev-parse HEAD:src HEAD:scripts HEAD:third_party` in the case, and `git rev-parse HEAD:src HEAD:scripts` in ReFlex to compare them.
+The case's [audit surface](audit-surface.md) and [port ledger](port-audit.md) are also unchanged from that run.

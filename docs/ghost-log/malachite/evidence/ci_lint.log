@@ -1,0 +1,6 @@
+tree (case inputs) src=6190724624ebc3fc694b8ec6638f5d60249beb1a scripts=d6bdc1f437b80a95e8af925262c925d545a30546 third_party=e66566be1ac6b36f67e2137b5c73b81d73d4a0f4
+JOB      RESULT     TIME   LOG
+lint     pass        66s   WORK/malachite/reflex/ci-local/20261229-152757/lint.log
+logs: WORK/malachite/reflex/ci-local/20261229-152757
+CI (local): all green
+exit=0 wall=66s host=HOST

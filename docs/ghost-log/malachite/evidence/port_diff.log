@@ -1,0 +1,10 @@
+tree (case inputs) src=6190724624ebc3fc694b8ec6638f5d60249beb1a scripts=d6bdc1f437b80a95e8af925262c925d545a30546 third_party=e66566be1ac6b36f67e2137b5c73b81d73d4a0f4
+malachite @ 0a7347f3a73202336459626563dfef1bdf9546d1
+52 Rust files under crates
+41 Rust files under malachite
+28 upstream files compared, 24 explicit exclusions
+296 upstream functions accounted for
+976 declaration token hunks, 569 raw line hunks
+83 functions as upstream, 135 changed, 40 only in the port, 78 not ported
+58 types and constants as upstream, 6 changed, 5 only in the port, 24 not ported
+exit=0 wall=2s host=HOST

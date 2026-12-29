@@ -1,0 +1,196 @@
+tree (case inputs) src=6190724624ebc3fc694b8ec6638f5d60249beb1a scripts=d6bdc1f437b80a95e8af925262c925d545a30546 third_party=e66566be1ac6b36f67e2137b5c73b81d73d4a0f4
+malachite @ 0a7347f3a73202336459626563dfef1bdf9546d1
+warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`
+   --> cases/malachite-ported/src/ports/malachite/driver/arrivals.rs:144:5
+    |
+144 |     assert forall|j: VoteType, x: NilOrVal<ValueId<Ctx>>| !(j == k && x == id) implies (#[trigger] reached::<Ctx>(d, r, j, x) ==> r...
+    |     ^^^^^^
+    |
+    = help: to suppress this warning, use `#[verifier::allow(assert_forall_implication)]` on the surrounding function, datatype, or module or `#![verifier::allow(assert_forall_implication)]` in the module or crate
+    = help: if you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication
+
+warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`
+   --> cases/malachite-ported/src/ports/malachite/driver/arrivals.rs:147:5
+    |
+147 |     assert forall|j: VoteType| j != k implies (#[trigger] reached_any::<Ctx>(d, r, j) ==> reached_any::<Ctx>(a, r, j)) by {
+    |     ^^^^^^
+    |
+    = help: to suppress this warning, use `#[verifier::allow(assert_forall_implication)]` on the surrounding function, datatype, or module or `#![verifier::allow(assert_forall_implication)]` in the module or crate
+    = help: if you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication
+
+warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`
+   --> cases/malachite-ported/src/ports/malachite/driver/arrivals.rs:169:9
+    |
+169 | ...   assert forall|j: VoteType, x: NilOrVal<ValueId<Ctx>>| !(j == k && x == id) implies (#[trigger] reached::<Ctx>(vk1, r, j, x) =...
+    |       ^^^^^^
+    |
+    = help: to suppress this warning, use `#[verifier::allow(assert_forall_implication)]` on the surrounding function, datatype, or module or `#![verifier::allow(assert_forall_implication)]` in the module or crate
+    = help: if you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication
+
+warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`
+   --> cases/malachite-ported/src/ports/malachite/driver/arrivals.rs:175:9
+    |
+175 | ...   assert forall|j: VoteType, x: NilOrVal<ValueId<Ctx>>| !over || j != k || x == id implies (#[trigger] reached::<Ctx>(vk, r, j,...
+    |       ^^^^^^
+    |
+    = help: to suppress this warning, use `#[verifier::allow(assert_forall_implication)]` on the surrounding function, datatype, or module or `#![verifier::allow(assert_forall_implication)]` in the module or crate
+    = help: if you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication
+
+warning: using ==> in `assert forall` does not currently assume the antecedent in the body; consider using `implies` instead of `==>`
+   --> cases/malachite-ported/src/ports/malachite/driver/arrivals.rs:187:9
+    |
+187 |         assert forall|j: VoteType| j != k implies (#[trigger] reached_any::<Ctx>(vk1, r, j) ==> reached_any::<Ctx>(vk, r, j)) by {
+    |         ^^^^^^
+    |
+    = help: to suppress this warning, use `#[verifier::allow(assert_forall_implication)]` on the surrounding function, datatype, or module or `#![verifier::allow(assert_forall_implication)]` in the module or crate
+    = help: if you didn't mean to assume the antecedent, we're very curious to hear why! To tell us, please open an issue on the Verus issue tracker on github with the title `Don't always make assert forall assume the antecedent`. If no one opens such an issue, we'll soon change the behavior of Verus to always assume the antecedent of the outermost implication
+
+note: automatically chose triggers for this expression:
+  --> cases/malachite-ported/src/ports/malachite/types.rs:73:13
+   |
+73 |             forall|i: int, j: int| 0 <= i < j < self.vals().len() ==> self.vals()[i].address != self.vals()[j].address,
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+  --> cases/malachite-ported/src/ports/malachite/types.rs:73:71
+   |
+73 |             forall|i: int, j: int| 0 <= i < j < self.vals().len() ==> self.vals()[i].address != self.vals()[j].address,
+   |                                                                       ^^^^^^^^^^^^^^            ^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+   --> cases/malachite-ported/src/protocol/Tendermint/safety.rs:237:13
+    |
+237 |             assert forall|m: Msg<D>| out.contains(Out::Net(m)) <==> m == Msg::Vote(v) by {
+    |             ^^^^^^
+
+note:   trigger 1 of 1:
+   --> cases/malachite-ported/src/protocol/Tendermint/safety.rs:237:38
+    |
+237 |             assert forall|m: Msg<D>| out.contains(Out::Net(m)) <==> m == Msg::Vote(v) by {
+    |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1377:13
+     |
+1377 | ...   forall|i: int, j: int| 0 <= i < self.vals().len() && 0 <= j < self.vals().len() && self.vals()[i].address == self.vals()[j].address ==> i == j,
+     |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1377:96
+     |
+1377 | ...s().len() && 0 <= j < self.vals().len() && self.vals()[i].address == self.vals()[j].address ==> i == j,
+     |                                               ^^^^^^^^^^^^^^            ^^^^^^^^^^^^^^
+
+note: automatically chose triggers for this expression:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1531:9
+     |
+1531 |     &&& forall|i: int, j: int| 0 <= i < v.len() && 0 <= j < v.len() && v[i].address == v[j].address ==> i == j
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note:   trigger 1 of 1:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1531:72
+     |
+1531 |     &&& forall|i: int, j: int| 0 <= i < v.len() && 0 <= j < v.len() && v[i].address == v[j].address ==> i == j
+     |                                                                        ^^^^            ^^^^
+
+note: automatically chose triggers for this expression:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1583:25
+     |
+1583 | ...   assert forall|i: int, j: int| 0 <= i < some.len() && 0 <= j < some.len() && some[i].address == some[j].address implies i == ...
+     |       ^^^^^^
+
+note:   trigger 1 of 1:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1583:101
+     |
+1583 | ...   assert forall|i: int, j: int| 0 <= i < some.len() && 0 <= j < some.len() && some[i].address == some[j].address implies i == ...
+     |                                                                                   ^^^^^^^            ^^^^^^^
+
+note: automatically chose triggers for this expression:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1593:25
+     |
+1593 | ...   assert forall|i: int, j: int| 0 <= i < all.len() && 0 <= j < all.len() && all[i].address == all[j].address implies i == j by {
+     |       ^^^^^^
+
+note:   trigger 1 of 1:
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1593:99
+     |
+1593 | ...   assert forall|i: int, j: int| 0 <= i < all.len() && 0 <= j < all.len() && all[i].address == all[j].address implies i == j by {
+     |                                                                                 ^^^^^^            ^^^^^^
+
+note: Verus printed one or more automatically chosen quantifier triggers
+      because it had low confidence in the chosen triggers.
+      To suppress these messages, do one of the following:
+        (1) manually annotate a single desired trigger using `#[trigger]`
+            (example: `forall|i: int, j: int| f(i) && #[trigger] g(i) && #[trigger] h(j)`),
+        (2) manually annotate multiple desired triggers using `#![trigger ...]`
+            (example: `forall|i: int| #![trigger f(i)] #![trigger g(i)] f(i) && g(i)`),
+        (3) accept the automatically chosen trigger using `#![auto]`
+            (example: `forall|i: int, j: int| #![auto] f(i) && g(i) && h(j)`)
+        (4) use the `--triggers-mode silent` command-line option to suppress all printing of triggers.
+      (Note: triggers are used by the underlying SMT theorem prover to instantiate quantifiers;
+      the theorem prover instantiates a quantifier whenever some expression matches the
+      pattern specified by one of the quantifier's triggers.)
+    --> cases/malachite-ported/src/ports/malachite/contracts.rs:1593:25
+     |
+1593 | ...   assert forall|i: int, j: int| 0 <= i < all.len() && 0 <= j < all.len() && all[i].address == all[j].address implies i == j by {
+     |       ^^^^^^
+
+verification results:: 1285 verified, 0 errors
+warning: 5 warnings emitted
+
+   Compiling malachite-reflex-diff v0.1.0 (WORK/malachite/reflex/cases/malachite-ported/scripts/malachite)
+    Finished `dev` profile [optimized] target(s) in 2.28s
+Signed-vote evidence equality, full payload retention and two takes passed
+Paired recovery checks on pin and port
+The application of the tests keeps the laws of the host contract (936 votes and 108 proposals compared)
+Follower after proposer error passed both reply probes (1 in scope, 0 outside host_ok)
+R1 a proposer who is no validator (24 completed process calls)
+R2 input before the first round (12 completed process calls)
+R3 input of another height (9 completed process calls)
+R4 votes that do not count (15 completed process calls)
+R5 two proposals (3 completed process calls)
+R6 an invalid value (13 completed process calls)
+R7 a certificate without its value (13 completed process calls)
+R8 skipped rounds (9 completed process calls)
+R9 timers (23 completed process calls)
+R10 a round begun again (6 completed process calls)
+R11 after the decision (14 completed process calls)
+R12 an answer that is late (11 completed process calls)
+R13 the limits of the thresholds (18 completed threshold cases)
+     40000  clusters
+      3850  clusters that decide a later round
+      6718  clusters with two or more decisions
+      6529  double proposals recorded
+    151271  double votes found
+     99713  error CertificateNotFound
+     77578  error InvalidProposalHeight
+     62190  error InvalidVoteHeight
+      1350  error NoProposer
+     62309  error ValidatorNotFound
+      9858  explicit proposal recording calls
+     55792  input CommitCertificate
+    238160  input NewRound
+     63400  input PolkaCertificate
+    722067  input Proposal
+     45222  input ProposeValue
+    150579  input SyncDecision
+    492183  input TimeoutElapsed
+   2183941  input Vote
+     33199  move_to_height calls
+     23764  output Decide
+     62406  output GetValue
+     75205  output NewRound
+     46041  output Propose
+    389694  output ScheduleTimeout
+    323802  output Vote
+         6  unequal explicit proposal recording results
+      9143  unequal proposal evidence maps after process
+     67003  upstream predicate after process (F2)
+    186123  vote and proposal evidence takes
+   5177110  wild calls
+     18029  wild runs that end in a failed assertion of upstream's
+     37712  wild unequal proposal evidence maps after process
+     37712  wild upstream predicate after process (F2)
+40000 networks, 160000 wild trials, 800000 threshold trials
+All comparisons passed, including separate proposal evidence expectations for the pin and port.
+exit=0 wall=170s host=HOST

@@ -1,0 +1,10 @@
+tree (case inputs) src=6190724624ebc3fc694b8ec6638f5d60249beb1a scripts=d6bdc1f437b80a95e8af925262c925d545a30546 third_party=e66566be1ac6b36f67e2137b5c73b81d73d4a0f4
+Verus
+  Version: 0.2026.12.27.fb52791
+  Profile: release
+  Platform: linux_x86_64
+  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+reflex (Git trees) src=e38a7d5ac5c9834b0b15f86737576b59f9e733f1 scripts=35b790e143b17851fa0978459f7a7781cefd9ace
+case (Git trees) src=6190724624ebc3fc694b8ec6638f5d60249beb1a scripts=d6bdc1f437b80a95e8af925262c925d545a30546 third_party=e66566be1ac6b36f67e2137b5c73b81d73d4a0f4
+201 public functions, 335 clauses: contracts.rs fails without 312 of them, and 23 are listed undetected deletions (no implication proof)
+exit=0 wall=364s host=HOST

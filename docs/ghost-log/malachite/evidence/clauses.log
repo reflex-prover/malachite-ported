@@ -1,0 +1,343 @@
+Verus
+  Version: 0.2026.12.27.fb52791
+  Profile: release
+  Platform: linux_x86_64
+  Toolchain: 1.100.1-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+reflex (Git trees) src=e38a7d5ac5c9834b0b15f86737576b59f9e733f1 scripts=35b790e143b17851fa0978459f7a7781cefd9ace
+case (Git trees) src=6190724624ebc3fc694b8ec6638f5d60249beb1a scripts=d6bdc1f437b80a95e8af925262c925d545a30546 third_party=e66566be1ac6b36f67e2137b5c73b81d73d4a0f4
+not noticed, nothing is in it, which contracts.rs says: votekeeper::value_weights::impl&%0::new: r.wf()
+noticed: votekeeper::value_weights::impl&%0::add: self.wf()
+noticed: votekeeper::value_weights::impl&%0::sub: self.wf()
+noticed: votekeeper::value_weights::impl&%0::get: r == self.wt(*value)
+noticed: votekeeper::round_weights::impl&%0::new: r.map.wf()
+noticed: votekeeper::round_weights::impl&%0::set_once: self.map.wf()
+noticed: votekeeper::round_weights::impl&%0::get: r == (match self.map.spec_get(*address) { Some(w) => w, None => 0 })
+noticed: votekeeper::count::impl&%0::new: forall|vals: Seq<(Ctx::Address, nat)>, k: VoteType| #[trigger] count_ok::<Ctx>(r, vals, Seq::empty(), k)
+noticed: votekeeper::count::impl&%0::add: count_ok::<Ctx>(*self, vals, added::<Ctx>(kv, v, false), vote.typ)
+noticed: votekeeper::count::impl&%0::replace: count_ok::<Ctx>(*self, vals, added::<Ctx>(kv, v, true), v.message.typ)
+noticed: votekeeper::count::impl&%0::get: r == self.values_weights.wt(*value)
+noticed: votekeeper::round_votes::impl&%0::new: forall|vals: Seq<(Ctx::Address, nat)>| #[trigger] votes_ok::<Ctx>(r, vals, Seq::empty())
+noticed: votekeeper::round_votes::impl&%0::prevotes: *r == self.prevotes
+noticed: votekeeper::round_votes::impl&%0::add_vote: votes_ok::<Ctx>(*self, vals, added::<Ctx>(kv, v, false))
+noticed: votekeeper::round_votes::impl&%0::replace_vote: votes_ok::<Ctx>(*self, vals, added::<Ctx>(kv, v, true))
+noticed: votekeeper::round_votes::impl&%0::combined_weight: r == tally::<Ctx>(vals, kv, VoteType::Prevote, *value) + tally::<Ctx>(vals, kv, VoteType::Precommit, *value)
+noticed: votekeeper::round_votes::impl&%0::is_threshold_met: b == match threshold { Threshold::Value(v) => met(param, tally::<Ctx>(vals, kv, vote_type, NilOrVal::Val(v)) as int, total_weight as int), Threshold::Nil => met(param, tally::<Ctx>(vals, kv, vote_type, NilOrVal::Nil) as int, total_weight as int), Threshold::Any => met(param, tally_any::<Ctx>(vals, kv, vote_type) as int, total_weight as int), Threshold::Unreached => false, }
+not noticed, nothing is in it, which contracts.rs says: votekeeper::evidence::impl&%0::new: r.wf()
+noticed: votekeeper::evidence::impl&%0::is_empty: b == (self.accused().len() == 0)
+noticed: votekeeper::evidence::impl&%0::add: self.wf()
+noticed: votekeeper::keeper::impl&%3::with_expected_number_of_votes: forall|vals: Seq<(Ctx::Address, nat)>, r: Round| #[trigger] p.wf(vals, r)
+noticed: votekeeper::keeper::impl&%3::add: self.wf(vals, vote.message.round)
+noticed: votekeeper::keeper::impl&%3::get_vote: match r { Some(v) => idx::<Ctx>(self.received_votes@, vote_type, *address) >= 0 && *v == self.received_votes@[idx::<Ctx>(self.received_votes@, vote_type, *address)], None => idx::<Ctx>(self.received_votes@, vote_type, *address) < 0, }
+noticed: votekeeper::keeper::impl&%4::new: r.wf()
+noticed: votekeeper::keeper::impl&%4::total_weight: r == total(self.vals())
+noticed: votekeeper::keeper::impl&%4::evidence: *r == self.evidence
+noticed: votekeeper::keeper::impl&%4::take_evidence: r == old(self).evidence
+noticed: votekeeper::keeper::impl&%4::has_vote: b == ({ let kv = self.kv(vote.message.round); let i = idx::<Ctx>(kv, vote.message.typ, vote.message.validator_address); i >= 0 && kv[i].message.value == vote.message.value && !(kv[i].message.extension is None && vote.message.extension is Some) })
+noticed: votekeeper::keeper::impl&%4::apply_vote: vote_applied::<Ctx>(*old(self), *self, vote, round, false, r)
+noticed: votekeeper::keeper::impl&%4::commit_certificate_for_round: match r { Some(c) => self.commit_certificates.spec_get(round) == Some(*c), None => self.commit_certificates.spec_get(round) is None }
+noticed: votekeeper::keeper::impl&%4::store_commit_certificate: self.wf()
+noticed: votekeeper::keeper::impl&%4::detect_equivocation: self.wf()
+noticed: state_machine::state::impl&%0::new: r.value == value
+noticed: state_machine::state::impl&%8::default: r.bits == 0
+noticed: state_machine::state::impl&%8::clear: self.bits == 0
+noticed: state_machine::state::impl&%15::new: r.height == height
+noticed: state_machine::state::impl&%15::with_round: r == (State::<Ctx> { round, scheduled_timeouts: r.scheduled_timeouts, ..self })
+noticed: state_machine::state::impl&%15::check_timeout: b == (bit_of(timeout) is Some && !old(self).scheduled_timeouts.has(timeout))
+noticed: state_machine::state::impl&%15::update_round: *self == (State::<Ctx> { round, scheduled_timeouts: self.scheduled_timeouts, ..*old(self) })
+noticed: state_machine::state::impl&%15::set_locked: r == (State::<Ctx> { locked: Some(RoundValue { value, round: self.round }), ..self })
+noticed: state_machine::state::impl&%15::apply: applied::<Ctx>(self, *data, input, t)
+noticed: state_machine::output::impl&%1::proposal: r == Output::<Ctx>::Proposal(Proposal { height, round, value, pol_round, validator_address: address })
+noticed: state_machine::output::impl&%1::prevote: r == Output::<Ctx>::Vote(Vote { typ: VoteType::Prevote, height, round, value: value_id, validator_address: address, extension: None })
+noticed: state_machine::transition::impl&%0::to: r == (Transition::<Ctx> { next_state, output: None, valid: true })
+noticed: state_machine::state_machine::impl&%0::new_proposer: r.input_round == input_round
+noticed: state_machine::state_machine::propose_valid_or_get_value: match state.valid { Some(v) => gives::<Ctx>(t, State { step: Step::Propose, ..state }, ISet::empty(), prop_out::<Ctx>(state, *address, v.value, v.round)), None => gives::<Ctx>(t, State { step: Step::Propose, ..state }, iset![Clock::Propose], Some(Output::GetValueAndScheduleTimeout(state.height, state.round, Timeout { round: state.round, kind: TimeoutKind::Propose }))), }
+noticed: state_machine::state_machine::prevote: gives::<Ctx>(t, State { step: Step::Prevote, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Prevote, fresh::<Ctx>(state, *proposal)))
+noticed: state_machine::state_machine::precommit: state.step != Step::Prevote ==> gives::<Ctx>(t, state, timers_v(state.scheduled_timeouts), None)
+noticed: state_machine::state_machine::schedule_timeout_prevote: ({ let tm = timers_v(state.scheduled_timeouts); gives::<Ctx>(t, state, tm.insert(Clock::Prevote), if tm.contains(Clock::Prevote) { None } else { Some(Output::ScheduleTimeout(Timeout { round: state.round, kind: TimeoutKind::Prevote })) }) })
+noticed: state_machine::state_machine::round_skip: gives::<Ctx>(t, State { round, step: Step::Unstarted, ..state }, ISet::empty(), Some(Output::NewRound(round)))
+noticed: driver::proposal_keeper::impl&%1::default: r.proposals@ == Seq::<(SignedProposal<Ctx>, Validity)>::empty()
+noticed: driver::proposal_keeper::impl&%1::get_proposals_and_validities: *r == self.proposals
+noticed: driver::proposal_keeper::impl&%1::add: self.proposals@ == stored::<Ctx>(old(self).proposals@, proposal, validity)
+noticed: driver::proposal_keeper::impl&%2::new: r.wf()
+noticed: driver::proposal_keeper::impl&%2::get_proposal_and_validity_for_round_and_value: match r { Some(x) => place_id::<Ctx>(self.props(round), value_id) >= 0 && *x == self.props(round)[place_id::<Ctx>(self.props(round), value_id)], None => place_id::<Ctx>(self.props(round), value_id) < 0, }
+noticed: driver::proposal_keeper::impl&%2::take_evidence: r == old(self).evidence
+noticed: driver::proposal_keeper::impl&%2::store_proposal: self.wf()
+noticed: driver::proposal_keeper::impl&%2::record_evidence: self.wf()
+not noticed, nothing is in it, which contracts.rs says: driver::proposal_keeper::impl&%3::new: r.wf()
+noticed: driver::proposal_keeper::impl&%3::is_empty: b == (self.accused().len() == 0)
+noticed: driver::proposal_keeper::impl&%3::add: self.wf()
+noticed: driver::mux::step_ge: r == (rank(a) >= rank(b))
+noticed: driver::driver::impl&%0::new: begun::<Ctx>(r, height, validator_set, address, proposer)
+noticed: driver::driver::impl&%0::move_to_height: begun::<Ctx>(*self, height, validator_set, old(self).address, proposer)
+noticed: driver::driver::impl&%0::height: r == self.round_state.height
+noticed: driver::driver::impl&%0::valid_value: match r { Some(v) => self.round_state.valid == Some(*v), None => self.round_state.valid is None }
+noticed: driver::driver::impl&%0::votes: *r == self.vote_keeper
+noticed: driver::driver::impl&%0::detect_vote_equivocation: self.wf()
+noticed: driver::driver::impl&%0::restore_precommits: r@ == self.vote_keeper.kv(round).filter(votes_for::<Ctx>(VoteType::Precommit, NilOrVal::Val(*value_id)))
+noticed: driver::driver::impl&%0::take_proposal_evidence: self.wf()
+noticed: driver::driver::impl&%0::record_proposal_evidence: self.wf()
+noticed: driver::driver::impl&%0::take_vote_evidence: self.wf()
+noticed: driver::driver::impl&%0::get_proposer: match r { Ok(v) => self.live() && self.proposer == Some(v.address) && self.validator_set.vals().contains(*v), Err(e) => !self.live() && e == no_proposer::<Ctx>(*self), }
+noticed: driver::driver::impl&%0::pending_inputs: *r == self.pending_inputs
+noticed: driver::driver::impl&%0::proposal_and_validity_for_round_and_value: match r { Some(x) => first_for::<Ctx>(self.proposal_keeper, round, value_id) == Some(*x), None => first_for::<Ctx>(self.proposal_keeper, round, value_id) is None }
+noticed: driver::driver::impl&%0::process: self.wf()
+noticed: types::impl&%8::as_i64: r == rv(*self)
+noticed: types::impl&%8::increment: rv(r) == rv(*self) + 1
+noticed: types::impl&%18::new: r.message == message
+noticed: types::impl&%22::height: *r == self.height
+noticed: types::impl&%24::height: *r == self.height
+noticed: types::impl&%46::is_met: b == met(*self, weight as int, total as int)
+noticed: types::impl&%46::min_expected: r < u64::MAX || self.numerator < self.denominator ==> met(*self, r as int, total as int) && !met(*self, r - 1, total as int)
+noticed: types::impl&%60::new: r == (CommitSignature::<Ctx> { address, signature })
+noticed: types::impl&%61::new: r == (ExtendedCommitSignature::<Ctx> { address, signature, extension })
+noticed: types::impl&%63::trim_vote_extensions: trimmed::<Ctx>(*self, r)
+noticed: types::impl&%64::new: r == (PolkaSignature::<Ctx> { address, signature })
+noticed: types::impl&%65::new: r.height == height
+noticed: types::impl&%66::new: r == (RoundSignature::<Ctx> { vote_type, value_id, address, signature })
+noticed: types::impl&%73::new_from_votes: r.height == height
+noticed: types::impl&%74::new_from_votes: r.enter_round == enter_round
+noticed: types::impl&%74::from_commit_certificate: r.enter_round == enter_round
+noticed: types::replace: r == *old(dst)
+not noticed, nothing is in it, which contracts.rs says: map::impl&%0::new: r.wf()
+noticed: map::impl&%0::position: match r { Some(i) => i < self.entries@.len() && self.entries@[i as int].0 == *k && find(self.entries@, *k) == i && self.spec_get(*k) == Some(self.entries@[i as int].1), None => self.spec_get(*k) is None, }
+noticed: map::impl&%0::insert: self.wf()
+noticed: map::impl&%0::remove: self.wf()
+noticed: map::impl&%1::new: r.items@.len() == 0
+noticed: map::impl&%1::contains: b == self.has(*k)
+noticed: machine::impl&%2::move_to_height: self.fresh()
+not noticed, `called`, the next clause, says it: machine::impl&%2::process: self.ok()
+not noticed, `called`, the next clause, says it: machine::impl&%2::detect_vote_equivocation: self.ok()
+not noticed, `called`, the next clause, says it: machine::impl&%2::record_proposal_evidence: self.ok()
+not noticed, `called`, the next clause, says it: machine::impl&%2::take_vote_evidence: self.ok()
+not noticed, `called`, the next clause, says it: machine::impl&%2::take_proposal_evidence: self.ok()
+noticed: votekeeper::value_weights::impl&%0::new: r.value_weights.entries@.len() == 0
+noticed: votekeeper::value_weights::impl&%0::add: r == self.wt(value)
+noticed: votekeeper::value_weights::impl&%0::sub: r == self.wt(*value)
+noticed: votekeeper::value_weights::impl&%0::sum: r == weight_sum(self.value_weights.entries@)
+noticed: votekeeper::round_weights::impl&%0::new: forall|a: A| (#[trigger] r.map.spec_get(a)) is None
+noticed: votekeeper::round_weights::impl&%0::set_once: forall|a: A| #[trigger] self.map.spec_get(a) == (if a == *address && old(self).map.spec_get(a) is None { Some(weight) } else { old(self).map.spec_get(a) })
+noticed: votekeeper::round_weights::impl&%0::sum: r == weight_sum(self.map.entries@)
+noticed: votekeeper::count::impl&%0::add: r == self.values_weights.wt(vote.value)
+noticed: votekeeper::count::impl&%0::sum: r == weight_sum(self.values_weights.value_weights.entries@)
+noticed: votekeeper::round_votes::impl&%0::precommits: *r == self.precommits
+noticed: votekeeper::round_votes::impl&%0::add_vote: r == tally::<Ctx>(vals, added::<Ctx>(kv, v, false), vote.typ, vote.value)
+not noticed, nothing is in it, which contracts.rs says: votekeeper::evidence::impl&%0::new: forall|a: Ctx::Address| #[trigger] r.pairs(a) == Seq::<DoubleVote<Ctx>>::empty()
+noticed: votekeeper::evidence::impl&%0::get: match r { Some(v) => v@ == self.pairs(*address) && v@.len() > 0, None => self.pairs(*address).len() == 0 }
+noticed: votekeeper::evidence::impl&%0::add: self.pairs(conflicting.message.validator_address) == with_pair(old(self).pairs(conflicting.message.validator_address), existing, conflicting)
+noticed: votekeeper::keeper::impl&%3::with_expected_number_of_votes: forall|vals: Seq<(Ctx::Address, nat)>, r: Round| #[trigger] p.sound(vals, r)
+noticed: votekeeper::keeper::impl&%3::add: self.received_votes@ == added::<Ctx>(old(self).received_votes@, vote, replace_on_conflict)
+noticed: votekeeper::keeper::impl&%3::received_votes: *r == self.received_votes
+noticed: votekeeper::keeper::impl&%4::new: r.validator_set == validator_set
+noticed: votekeeper::keeper::impl&%4::take_evidence: self.wf()
+noticed: votekeeper::keeper::impl&%4::is_saturated_conflict: b == (conflicts::<Ctx>(self.kv(vote.message.round), *vote) && self.evidence.pairs(vote.message.validator_address).len() >= MAX_EVIDENCE_PER_VALIDATOR)
+noticed: votekeeper::keeper::impl&%4::apply_vote_from_certificate: vote_applied::<Ctx>(*old(self), *self, vote, round, true, r)
+noticed: votekeeper::keeper::impl&%4::is_threshold_met: b == match threshold { Threshold::Value(v) => two_thirds(self.vals(), tally::<Ctx>(self.vals(), self.kv(*round), vote_type, NilOrVal::Val(v))), Threshold::Nil => two_thirds(self.vals(), tally::<Ctx>(self.vals(), self.kv(*round), vote_type, NilOrVal::Nil)), Threshold::Any => two_thirds(self.vals(), tally_any::<Ctx>(self.vals(), self.kv(*round), vote_type)), Threshold::Unreached => false, }
+noticed: votekeeper::keeper::impl&%4::polka_certificate: match r { Some(c) => self.polka(round) == Some(*c) && c.value_id == *value_id, None => self.polka(round) matches Some(c) ==> c.value_id != *value_id, }
+noticed: votekeeper::keeper::impl&%4::store_commit_certificate: *self == (VoteKeeper::<Ctx> { commit_certificates: self.commit_certificates, ..*old(self) })
+noticed: votekeeper::keeper::impl&%4::detect_equivocation: *self == (VoteKeeper::<Ctx> { evidence: self.evidence, ..*old(self) })
+noticed: state_machine::state::impl&%0::new: r.round == round
+noticed: state_machine::state::impl&%8::default: forall|k: TimeoutKind| !#[trigger] r.has(k)
+noticed: state_machine::state::impl&%8::clear: forall|k: TimeoutKind| !#[trigger] self.has(k)
+noticed: state_machine::state::impl&%15::new: r.round == round
+noticed: state_machine::state::impl&%15::with_round: forall|k: TimeoutKind| !#[trigger] r.scheduled_timeouts.has(k)
+noticed: state_machine::state::impl&%15::check_timeout: *self == (State::<Ctx> { scheduled_timeouts: self.scheduled_timeouts, ..*old(self) })
+noticed: state_machine::state::impl&%15::update_round: forall|k: TimeoutKind| !#[trigger] self.scheduled_timeouts.has(k)
+noticed: state_machine::state::impl&%15::set_valid: r == (State::<Ctx> { valid: Some(RoundValue { value, round: self.round }), ..self })
+noticed: state_machine::output::impl&%1::precommit: r == Output::<Ctx>::Vote(Vote { typ: VoteType::Precommit, height, round, value: value_id, validator_address: address, extension: None })
+noticed: state_machine::output::impl&%1::decision: r == Output::<Ctx>::Decision(round, proposal)
+noticed: state_machine::transition::impl&%0::invalid: r == (Transition::<Ctx> { next_state, output: None, valid: false })
+noticed: state_machine::state_machine::impl&%0::new: r.input_round == input_round
+noticed: state_machine::state_machine::propose: gives::<Ctx>(t, State { step: Step::Propose, ..state }, timers_v(state.scheduled_timeouts), prop_out::<Ctx>(state, *address, value, Round::Nil))
+noticed: state_machine::state_machine::prevote_previous: gives::<Ctx>(t, State { step: Step::Prevote, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Prevote, again::<Ctx>(state, *proposal)))
+noticed: state_machine::state_machine::precommit: state.step == Step::Prevote ==> ({ let v = Some(RoundValue { value: proposal.value, round: state.round }); gives::<Ctx>(t, State { step: Step::Precommit, locked: v, valid: v, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Precommit, NilOrVal::Val(proposal.value.spec_id()))) })
+noticed: state_machine::state_machine::schedule_timeout_precommit: ({ let tm = timers_v(state.scheduled_timeouts); gives::<Ctx>(t, state, tm.insert(Clock::Precommit), if tm.contains(Clock::Precommit) { None } else { Some(Output::ScheduleTimeout(Timeout { round: state.round, kind: TimeoutKind::Precommit })) }) })
+noticed: state_machine::state_machine::commit: match state.decision { Some(d) => t == (Transition::<Ctx> { next_state: state, output: None, valid: d.value.spec_id() == proposal.value.spec_id() }), None => gives::<Ctx>(t, State { step: Step::Commit, decision: Some(RoundValue { value: proposal.value, round: proposal.round }), ..state }, timers_v(state.scheduled_timeouts), Some(Output::Decision(round, proposal))), }
+noticed: driver::proposal_keeper::impl&%1::add: r == stored_result::<Ctx>(old(self).proposals@, proposal, validity)
+noticed: driver::proposal_keeper::impl&%2::new: forall|q: Round| #[trigger] r.props(q) == Seq::<(SignedProposal<Ctx>, Validity)>::empty()
+noticed: driver::proposal_keeper::impl&%2::get_proposals_and_validities_for_round: r@ == self.props(round)
+noticed: driver::proposal_keeper::impl&%2::take_evidence: self.wf()
+noticed: driver::proposal_keeper::impl&%2::store_proposal: self.evidence == old(self).evidence
+noticed: driver::proposal_keeper::impl&%2::record_evidence: self.per_round == old(self).per_round
+not noticed, nothing is in it, which contracts.rs says: driver::proposal_keeper::impl&%3::new: forall|a: Ctx::Address| #[trigger] r.pairs(a) == Seq::<DoubleProposal<Ctx>>::empty()
+noticed: driver::proposal_keeper::impl&%3::get: match r { Some(v) => v@ == self.pairs(*address) && v@.len() > 0, None => self.pairs(*address).len() == 0 }
+noticed: driver::proposal_keeper::impl&%3::add: evidence_added::<Ctx>(*old(self), *self, existing, conflicting, retained)
+noticed: driver::driver::impl&%0::new: r.ctx == ctx
+noticed: driver::driver::impl&%0::move_to_height: self.ctx == old(self).ctx
+noticed: driver::driver::impl&%0::round: r == self.round_state.round
+noticed: driver::driver::impl&%0::detect_vote_equivocation: vote_compared::<Ctx>(*old(self), vote, *self, r)
+noticed: driver::driver::impl&%0::proposals: *r == self.proposal_keeper
+noticed: driver::driver::impl&%0::proposer_address: match r { Some(p) => self.proposer == Some(*p), None => self.proposer is None }
+noticed: driver::driver::impl&%0::take_proposal_evidence: proposal_evidence_taken::<Ctx>(*old(self), *self, r)
+noticed: driver::driver::impl&%0::record_proposal_evidence: proposals_recorded::<Ctx>(*old(self), existing, conflicting, *self, r)
+noticed: driver::driver::impl&%0::take_vote_evidence: vote_evidence_taken::<Ctx>(*old(self), *self, r)
+noticed: driver::driver::impl&%0::commit_certificate: match r { Some(c) => self.vote_keeper.commit_certificates.spec_get(round) == Some(*c) && c.value_id == *value_id, None => !certified::<Ctx>(self.vote_keeper, round, *value_id), }
+noticed: driver::driver::impl&%0::valid_proposal_for_round_and_value: match r { Some(p) => first_for::<Ctx>(self.proposal_keeper, round, value_id) == Some((*p, Validity::Valid)), None => first_for::<Ctx>(self.proposal_keeper, round, value_id) matches Some(x) ==> x.1 != Validity::Valid, }
+noticed: driver::driver::impl&%0::process: processed::<Ctx>(*old(self), msg, *self, r)
+noticed: types::impl&%8::is_defined: b == (rv(*self) >= 0)
+noticed: types::impl&%18::new: r.signature == signature
+noticed: types::impl&%22::round: r == self.round
+noticed: types::impl&%24::round: r == self.round
+noticed: types::impl&%46::min_expected: r == u64::MAX ==> forall|w: int| 0 <= w < u64::MAX ==> !#[trigger] met(*self, w, total as int)
+noticed: types::impl&%65::new: r.round == round
+noticed: types::impl&%73::new_from_votes: r.round == round
+noticed: types::impl&%74::new_from_votes: r.certificate.height == height
+noticed: types::impl&%74::from_commit_certificate: r.certificate.height == certificate.height
+noticed: types::replace: *dst == src
+noticed: map::impl&%0::new: r.entries@.len() == 0
+noticed: map::impl&%0::get: match r { Some(v) => self.spec_get(*k) == Some(*v), None => self.spec_get(*k) is None }
+noticed: map::impl&%0::insert: forall|q: K| #[trigger] self.spec_get(q) == (if q == k { Some(v) } else { old(self).spec_get(q) })
+noticed: map::impl&%0::remove: r == old(self).spec_get(*k)
+not noticed, nothing is in it, which contracts.rs says: map::impl&%1::new: forall|k: K| !#[trigger] r.has(k)
+noticed: map::impl&%1::insert: b == !old(self).has(k)
+noticed: machine::impl&%2::move_to_height: begun::<Ctx>(self.driver, height, validator_set, old(self).driver.address, proposer)
+not noticed, contracts.rs says that the log is the same, or what was added to it (`processed`): machine::impl&%2::process: log_grows::<Ctx>(*old(self), *self)
+not noticed, contracts.rs says that the log is the same, or what was added to it (`processed`): machine::impl&%2::detect_vote_equivocation: log_grows::<Ctx>(*old(self), *self)
+not noticed, contracts.rs says that the log is the same, or what was added to it (`processed`): machine::impl&%2::record_proposal_evidence: log_grows::<Ctx>(*old(self), *self)
+not noticed, contracts.rs says that the log is the same, or what was added to it (`processed`): machine::impl&%2::take_vote_evidence: log_grows::<Ctx>(*old(self), *self)
+not noticed, contracts.rs says that the log is the same, or what was added to it (`processed`): machine::impl&%2::take_proposal_evidence: log_grows::<Ctx>(*old(self), *self)
+not noticed, nothing is in it, which contracts.rs says: votekeeper::value_weights::impl&%0::new: forall|v: V| #[trigger] r.wt(v) == 0
+noticed: votekeeper::value_weights::impl&%0::add: forall|v: V| #[trigger] self.wt(v) == old(self).wt(v) + (if v == value { weight as nat } else { 0 })
+noticed: votekeeper::value_weights::impl&%0::sub: forall|v: V| #[trigger] self.wt(v) == (if v == *value && old(self).wt(v) > 0 { (old(self).wt(v) - weight) as nat } else { old(self).wt(v) })
+noticed: votekeeper::count::impl&%0::is_threshold_met: b == match threshold { Threshold::Value(v) => met(param, self.values_weights.wt(NilOrVal::Val(v)) as int, total_weight as int), Threshold::Nil => met(param, self.values_weights.wt(NilOrVal::Nil) as int, total_weight as int), Threshold::Any => met(param, weight_sum(self.values_weights.value_weights.entries@) as int, total_weight as int), Threshold::Unreached => false, }
+noticed: votekeeper::round_votes::impl&%0::get_weight: r == tally::<Ctx>(vals, kv, vote_type, *value)
+noticed: votekeeper::evidence::impl&%0::new: r.map.entries@.len() == 0
+noticed: votekeeper::evidence::impl&%0::is_full: b == (self.pairs(*address).len() >= MAX_EVIDENCE_PER_VALIDATOR)
+noticed: votekeeper::evidence::impl&%0::add: forall|a: Ctx::Address| a != conflicting.message.validator_address ==> #[trigger] self.pairs(a) == old(self).pairs(a)
+noticed: votekeeper::keeper::impl&%3::with_expected_number_of_votes: p.received_votes@ == Seq::<SignedVote<Ctx>>::empty()
+noticed: votekeeper::keeper::impl&%3::add: self.emitted_outputs == old(self).emitted_outputs
+noticed: votekeeper::keeper::impl&%3::precommits_for_value: r@ == self.received_votes@.filter(votes_for::<Ctx>(VoteType::Precommit, NilOrVal::Val(*value_id)))
+not noticed, a sound keeper and `standard` fix the four numbers of the thresholds, and contracts.rs asks for the same four: votekeeper::keeper::impl&%4::new: r.threshold_params == threshold_params
+noticed: votekeeper::keeper::impl&%4::take_evidence: forall|a: Ctx::Address| #[trigger] self.evidence.pairs(a) == Seq::<DoubleVote<Ctx>>::empty()
+noticed: votekeeper::keeper::impl&%4::commit_certificate: match r { Some(c) => self.commit_certificates.spec_get(round) == Some(*c) && c.value_id == *value_id, None => self.commit_certificates.spec_get(round) matches Some(c) ==> c.value_id != *value_id, }
+noticed: votekeeper::keeper::impl&%4::store_commit_certificate: forall|r: Round| #[trigger] self.commit_certificates.spec_get(r) == (if r == certificate.round { Some(certificate) } else { old(self).commit_certificates.spec_get(r) })
+noticed: votekeeper::keeper::impl&%4::conflicting_vote: match r { Some(e) => conflicts::<Ctx>(self.kv(vote.message.round), *vote) && *e == self.kv(vote.message.round)[idx::<Ctx>(self.kv(vote.message.round), vote.message.typ, vote.message.validator_address)], None => !conflicts::<Ctx>(self.kv(vote.message.round), *vote), }
+noticed: votekeeper::keeper::impl&%4::detect_equivocation: ({ let a = vote.message.validator_address; let kv = old(self).kv(vote.message.round); let new = conflicts::<Ctx>(kv, vote) && !in_pairs(old(self).evidence.pairs(a), vote) && old(self).evidence.pairs(a).len() < MAX_EVIDENCE_PER_VALIDATOR; &&& r == (if new { Some((kv[idx::<Ctx>(kv, vote.message.typ, a)], vote)) } else { None }) &&& self.evidence.pairs(a) == (if new { old(self).evidence.pairs(a).push(r->Some_0) } else { old(self).evidence.pairs(a) }) &&& forall|b: Ctx::Address| b != a ==> #[trigger] self.evidence.pairs(b) == old(self).evidence.pairs(b) })
+noticed: state_machine::state::impl&%8::check: b == (bit_of(timeout) is Some && !old(self).has(timeout))
+noticed: state_machine::state::impl&%15::new: r.step == Step::Unstarted
+noticed: state_machine::state::impl&%15::with_step: r == (State::<Ctx> { step, ..self })
+noticed: state_machine::state::impl&%15::check_timeout: forall|k: TimeoutKind| #[trigger] self.scheduled_timeouts.has(k) == (old(self).scheduled_timeouts.has(k) || (k == timeout && bit_of(k) is Some))
+noticed: state_machine::state::impl&%15::set_decision: r == (State::<Ctx> { decision: Some(RoundValue { value, round: proposal_round }), ..self })
+noticed: state_machine::output::impl&%1::schedule_timeout: r == Output::<Ctx>::ScheduleTimeout(Timeout { round, kind: step })
+noticed: state_machine::transition::impl&%0::with_output: r == (Transition::<Ctx> { output: Some(output), ..self })
+noticed: state_machine::state_machine::impl&%0::new: r.address == address
+noticed: state_machine::state_machine::prevote_nil: gives::<Ctx>(t, State { step: Step::Prevote, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Prevote, NilOrVal::Nil))
+noticed: state_machine::state_machine::precommit_nil: gives::<Ctx>(t, State { step: Step::Precommit, ..state }, timers_v(state.scheduled_timeouts), vote_out::<Ctx>(state, *address, VoteType::Precommit, NilOrVal::Nil))
+noticed: state_machine::state_machine::schedule_timeout_propose: gives::<Ctx>(t, State { step: Step::Propose, ..state }, iset![Clock::Propose], Some(Output::ScheduleTimeout(Timeout { round: state.round, kind: TimeoutKind::Propose })))
+noticed: driver::proposal_keeper::impl&%2::new: forall|a: Ctx::Address| #[trigger] r.evidence.pairs(a) == Seq::<DoubleProposal<Ctx>>::empty()
+noticed: driver::proposal_keeper::impl&%2::evidence: *r == self.evidence
+noticed: driver::proposal_keeper::impl&%2::take_evidence: self.per_round == old(self).per_round
+noticed: driver::proposal_keeper::impl&%2::store_proposal: self.props(proposal.message.round) == stored::<Ctx>(old(self).props(proposal.message.round), proposal, validity)
+noticed: driver::proposal_keeper::impl&%2::record_evidence: evidence_added::<Ctx>(old(self).evidence, self.evidence, existing, conflicting, retained)
+noticed: driver::proposal_keeper::impl&%3::new: r.map.entries@.len() == 0
+noticed: driver::proposal_keeper::impl&%3::len: r == self.accused().len()
+not noticed, a sound keeper and `standard` fix the four numbers of the thresholds, and contracts.rs asks for the same four: driver::driver::impl&%0::new: r.threshold_params == threshold_params
+not noticed, a sound keeper and `standard` fix the four numbers of the thresholds, and contracts.rs asks for the same four: driver::driver::impl&%0::move_to_height: self.threshold_params == old(self).threshold_params
+noticed: driver::driver::impl&%0::step: r == self.round_state.step
+noticed: driver::driver::impl&%0::round_state: *r == self.round_state
+noticed: driver::driver::impl&%0::polka_certificate: match r { Some(c) => self.vote_keeper.polka(round) == Some(*c) && c.value_id == *value_id, None => self.vote_keeper.polka(round) matches Some(c) ==> c.value_id != *value_id, }
+noticed: driver::driver::impl&%0::last_prevote: match r { Some(v) => self.last_prevote == Some(*v), None => self.last_prevote is None }
+noticed: driver::driver::impl&%0::proposals_and_validities_for_round: r@ == self.proposal_keeper.props(round)
+noticed: types::impl&%0::address: *r == self.address
+noticed: types::impl&%8::is_nil: b == (*self == Round::Nil)
+noticed: types::impl&%22::value: *r == self.value
+noticed: types::impl&%22::extend: r == (Vote::<Ctx> { extension: Some(extension), ..self })
+noticed: types::impl&%24::value: *r == self.value
+noticed: types::new_proposal: r == (Proposal::<Ctx> { height, round, value, pol_round, validator_address: address })
+noticed: types::impl&%45::default: standard(r)
+noticed: types::impl&%65::new: r.value_id == value_id
+noticed: types::impl&%73::new_from_votes: r.cert_type == cert_type
+noticed: types::impl&%74::new_from_votes: r.certificate.round == round
+noticed: types::impl&%74::from_commit_certificate: r.certificate.round == certificate.round
+noticed: types::clone_vec: r@ == v@
+not noticed, nothing is in it, which contracts.rs says: map::impl&%0::new: forall|k: K| (#[trigger] r.spec_get(k)) is None
+noticed: map::impl&%0::remove: forall|q: K| #[trigger] self.spec_get(q) == (if q == *k { None } else { old(self).spec_get(q) })
+noticed: map::impl&%1::insert: forall|q: K| #[trigger] self.has(q) == (q == k || old(self).has(q))
+noticed: machine::impl&%2::process: called::<Ctx>(*old(self), Call::Process(msg, r), *self)
+noticed: machine::impl&%2::detect_vote_equivocation: called::<Ctx>(*old(self), Call::CompareVote(vote, r), *self)
+noticed: machine::impl&%2::record_proposal_evidence: called::<Ctx>(*old(self), Call::RecordProposals(existing, conflicting, r), *self)
+noticed: machine::impl&%2::take_vote_evidence: called::<Ctx>(*old(self), Call::TakeVoteEvidence(r), *self)
+noticed: machine::impl&%2::take_proposal_evidence: called::<Ctx>(*old(self), Call::TakeProposalEvidence(r), *self)
+noticed: votekeeper::round_votes::impl&%0::weight_sum: r == tally_any::<Ctx>(vals, kv, vote_type)
+noticed: votekeeper::evidence::impl&%0::len: r == self.accused().len()
+noticed: votekeeper::keeper::impl&%3::with_expected_number_of_votes: p.polka_certificate is None
+noticed: votekeeper::keeper::impl&%3::add: self.polka_certificate == old(self).polka_certificate
+noticed: votekeeper::keeper::impl&%3::polka_certificate: match r { Some(c) => self.polka_certificate == Some(*c), None => self.polka_certificate is None }
+noticed: votekeeper::keeper::impl&%4::new: forall|q: Round| #[trigger] r.kv(q) == Seq::<SignedVote<Ctx>>::empty()
+noticed: votekeeper::keeper::impl&%4::take_evidence: *self == (VoteKeeper::<Ctx> { evidence: self.evidence, ..*old(self) })
+noticed: votekeeper::keeper::impl&%4::has_equivocation_evidence: b == in_pairs(self.evidence.pairs(vote.message.validator_address), *vote)
+noticed: state_machine::state::impl&%8::check: forall|k: TimeoutKind| #[trigger] self.has(k) == (old(self).has(k) || (k == timeout && bit_of(k) is Some))
+noticed: state_machine::state::impl&%15::new: r.locked is None
+noticed: state_machine::output::impl&%1::get_value_and_schedule_timeout: r == Output::<Ctx>::GetValueAndScheduleTimeout(height, round, Timeout { round, kind: step })
+noticed: state_machine::state_machine::impl&%0::new: r.proposer == proposer
+noticed: state_machine::state_machine::set_valid_value: gives::<Ctx>(t, State { valid: Some(RoundValue { value: proposal.value, round: state.round }), ..state }, timers_v(state.scheduled_timeouts), None)
+noticed: driver::proposal_keeper::impl&%2::take_evidence: forall|a: Ctx::Address| #[trigger] self.evidence.pairs(a) == Seq::<DoubleProposal<Ctx>>::empty()
+noticed: driver::proposal_keeper::impl&%2::store_proposal: forall|q: Round| q != proposal.message.round ==> #[trigger] self.props(q) == old(self).props(q)
+not noticed, the stored rounds are the same, which contracts.rs says: driver::proposal_keeper::impl&%2::record_evidence: forall|q: Round| #[trigger] self.props(q) == old(self).props(q)
+noticed: driver::driver::impl&%0::step_is_propose: b == (self.round_state.step == Step::Propose)
+noticed: driver::driver::impl&%0::address: *r == self.address
+noticed: driver::driver::impl&%0::last_precommit: match r { Some(v) => self.last_precommit == Some(*v), None => self.last_precommit is None }
+noticed: types::impl&%0::voting_power: r == self.voting_power
+noticed: types::impl&%8::lt: b == (rv(*self) < rv(*other))
+noticed: types::impl&%22::vote_type: r == self.typ
+noticed: types::new_prevote: r == (Vote::<Ctx> { typ: VoteType::Prevote, height, round, value, validator_address: address, extension: None })
+noticed: types::impl&%24::pol_round: r == self.pol_round
+noticed: types::impl&%65::new: r.polka_signatures@ == votes@.filter(says::<Ctx>(VoteType::Prevote, height, round, NilOrVal::Val(value_id))).map_values(|v: SignedVote<Ctx>| polka_sig::<Ctx>(v))
+noticed: types::impl&%73::new_from_votes: r.round_signatures@ == votes@.map_values(|v: SignedVote<Ctx>| round_sig::<Ctx>(v))
+noticed: types::impl&%74::new_from_votes: r.certificate.cert_type == cert_type
+noticed: types::impl&%74::from_commit_certificate: r.certificate.cert_type == cert_type
+noticed: map::impl&%0::remove: r is None ==> self.entries@ == old(self).entries@
+noticed: machine::impl&%2::new: r.fresh()
+noticed: machine::impl&%2::process: recvd_gains(old(self).given@@, self.given@@, seq![msg])
+noticed: machine::impl&%2::detect_vote_equivocation: recvd_same(old(self).given@@, self.given@@)
+noticed: machine::impl&%2::record_proposal_evidence: recvd_same(old(self).given@@, self.given@@)
+noticed: machine::impl&%2::take_vote_evidence: recvd_same(old(self).given@@, self.given@@)
+noticed: machine::impl&%2::take_proposal_evidence: recvd_same(old(self).given@@, self.given@@)
+noticed: votekeeper::keeper::impl&%3::with_expected_number_of_votes: forall|o: Output<ValueId<Ctx>>| !#[trigger] p.emitted_outputs.has(o)
+noticed: votekeeper::keeper::impl&%3::add: match res { Ok(()) => !conflicts::<Ctx>(old(self).received_votes@, vote), Err(RecordVoteError::ConflictingVote { existing, conflicting }) => conflicts::<Ctx>(old(self).received_votes@, vote) && conflicting == vote && existing == old(self).received_votes@[idx::<Ctx>(old(self).received_votes@, vote.message.typ, vote.message.validator_address)], }
+noticed: votekeeper::keeper::impl&%4::new: forall|q: Round, o: Output<ValueId<Ctx>>| !#[trigger] r.said(q, o)
+noticed: votekeeper::keeper::impl&%4::per_round: match r { Some(p) => self.per_round.spec_get(round) == Some(*p) && p.received_votes@ == self.kv(round) && p.wf(self.vals(), round), None => self.per_round.spec_get(round) is None && self.kv(round).len() == 0, }
+noticed: votekeeper::keeper::impl&%4::can_record_equivocation: b == (conflicts::<Ctx>(self.kv(vote.message.round), *vote) && !in_pairs(self.evidence.pairs(vote.message.validator_address), *vote) && self.evidence.pairs(vote.message.validator_address).len() < MAX_EVIDENCE_PER_VALIDATOR)
+noticed: state_machine::state::impl&%15::new: r.valid is None
+noticed: state_machine::state_machine::impl&%0::new_proposer: r.address == address
+noticed: state_machine::state_machine::apply: applied::<Ctx>(state, *info, input, t)
+noticed: driver::proposal_keeper::impl&%2::store_proposal: r == stored_result::<Ctx>(old(self).props(proposal.message.round), proposal, validity)
+noticed: driver::driver::impl&%0::step_is_prevote: b == (self.round_state.step == Step::Prevote)
+noticed: driver::driver::impl&%0::validator_set: *r == self.validator_set
+noticed: driver::driver::impl&%0::round_certificate: match r { Some(e) => self.round_certificate == Some(*e), None => self.round_certificate is None }
+noticed: types::impl&%8::new: r == Round::Some(round)
+noticed: types::impl&%8::le: b == (rv(*self) <= rv(*other))
+noticed: types::impl&%22::validator_address: *r == self.validator_address
+noticed: types::new_precommit: r == (Vote::<Ctx> { typ: VoteType::Precommit, height, round, value, validator_address: address, extension: None })
+noticed: types::impl&%24::validator_address: *r == self.validator_address
+noticed: types::impl&%65::votes: r@ == self.spec_votes()
+noticed: types::impl&%74::new_from_votes: r.certificate.round_signatures@ == votes@.map_values(|v: SignedVote<Ctx>| round_sig::<Ctx>(v))
+noticed: types::impl&%74::from_commit_certificate: r.certificate.round_signatures@ == certificate.commit_signatures@.map_values(|s: CommitSignature<Ctx>| RoundSignature::<Ctx> { vote_type: VoteType::Precommit, value_id: NilOrVal::Val(certificate.value_id), address: s.address, signature: s.signature })
+noticed: map::impl&%0::remove: r is Some ==> self.entries@.len() == old(self).entries@.len() - 1
+noticed: machine::impl&%2::new: begun::<Ctx>(r.driver, height, validator_set, address, proposer)
+noticed: machine::impl&%2::process: sent_gains(old(self).gave@@, self.gave@@, outputs_of::<Ctx>(Call::Process(msg, r)))
+noticed: machine::impl&%2::detect_vote_equivocation: sent_same(old(self).gave@@, self.gave@@)
+noticed: machine::impl&%2::record_proposal_evidence: sent_same(old(self).gave@@, self.gave@@)
+noticed: machine::impl&%2::take_vote_evidence: sent_same(old(self).gave@@, self.gave@@)
+noticed: machine::impl&%2::take_proposal_evidence: sent_same(old(self).gave@@, self.gave@@)
+noticed: votekeeper::keeper::impl&%4::new: forall|q: Round| (#[trigger] r.polka(q)) is None
+noticed: state_machine::state::impl&%15::new: r.decision is None
+noticed: state_machine::state_machine::impl&%0::new_proposer: r.proposer == address
+noticed: driver::driver::impl&%0::step_is_precommit: b == (self.round_state.step == Step::Precommit)
+noticed: types::impl&%22::extension: match r { Some(e) => self.extension == Some(*e), None => self.extension is None }
+noticed: types::impl&%31::is_valid: b == (self == Validity::Valid)
+noticed: types::impl&%46::new: r.numerator == numerator
+noticed: votekeeper::keeper::impl&%4::new: forall|q: Round| (#[trigger] r.commit_certificates.spec_get(q)) is None
+noticed: state_machine::state::impl&%15::new: forall|k: TimeoutKind| !#[trigger] r.scheduled_timeouts.has(k)
+noticed: state_machine::state_machine::impl&%0::is_proposer: b == (*self.address == *self.proposer)
+noticed: driver::driver::impl&%0::step_is_commit: b == (self.round_state.step == Step::Commit)
+noticed: types::impl&%46::new: r.denominator == denominator
+noticed: votekeeper::keeper::impl&%4::new: forall|a: Ctx::Address| #[trigger] r.evidence.pairs(a) == Seq::<DoubleVote<Ctx>>::empty()
+noticed: state_machine::state::impl&%15::clone: r == *self
+noticed: driver::driver::impl&%0::decided_value: r == (match self.round_state.decision { Some(d) => Some((d.round, d.value)), None => None })
+noticed: state_machine::state::impl&%15::default: r.round == Round::Nil
+noticed: state_machine::state::impl&%15::default: r.step == Step::Unstarted
+noticed: state_machine::state::impl&%15::default: r.locked is None
+noticed: state_machine::state::impl&%15::default: r.valid is None
+noticed: state_machine::state::impl&%15::default: r.decision is None
+noticed: state_machine::state::impl&%15::default: forall|k: TimeoutKind| !#[trigger] r.scheduled_timeouts.has(k)
+201 public functions, 335 clauses: contracts.rs fails without 312 of them, and 23 are listed undetected deletions (no implication proof)
